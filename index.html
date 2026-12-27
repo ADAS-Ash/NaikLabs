@@ -3,43 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NaikLabs — Projects, notes and experiments by Ashish Naik</title>
-  <meta name="description" content="A portfolio of small, deliberate projects built to automate or fix items in daily life. Mindle, Puffer Properties, Greengrocer, Parkrun-Pioneer and more.">
+  <title>NaikLabs — small tools for daily annoyances</title>
+  <meta name="description" content="Small tools for daily annoyances, built by Ashish Naik. Mindle, Puffer Properties, Greengrocer, Parkrun-Pioneer and more.">
 
   <meta property="og:title" content="NaikLabs">
-  <meta property="og:description" content="Projects, notes and experiments by Ashish Naik. Small tools built to automate or fix items in daily life.">
+  <meta property="og:description" content="Small tools for daily annoyances. Built by Ash, so you don't have to.">
   <meta property="og:image" content="https://naiklabs.dev/preview.png">
   <meta property="og:url" content="https://naiklabs.dev">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M14 56 L24 24 L34 56 L44 24' fill='none' stroke='%231a1815' stroke-width='5' stroke-linecap='square'/%3E%3Cpath d='M44 24 L50 24' stroke='%231a1815' stroke-width='5' stroke-linecap='square'/%3E%3Ccircle cx='56' cy='26' r='6' fill='%23b5432a'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap">
+  <meta name="theme-color" content="#6b1232">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #faf7f0;
-      --bg-card: #1a1815;
-      --bg-card-accent: #b5432a;
-      --bg-card-muted: #e8e2d6;
-      --text: #1a1815;
-      --text-muted: #8a8578;
-      --text-inv: #faf7f0;
-      --accent: #b5432a;
-      --border: #d6d0c4;
-      --tag-bg: #f0ebe1;
-      --tag-text: #5a5549;
-      --font-serif: 'Georgia', 'Times New Roman', serif;
-      --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --bg: #6b1232;
+      --bg-card: #7d1b40;
+      --text: #f3fafd;
+      --text-muted: #e0bfcc;
+      --accent: #a9d8f0;
+      --border: #93385a;
+      --tag-bg: transparent;
+      --tag-text: #f3fafd;
+      --btn-bg: #a9d8f0;
+      --btn-text: #6b1232;
+      --lamp: #ffc83d;
+      --font-serif: 'Familjen Grotesk', Arial, sans-serif;
+      --font-sans: 'Familjen Grotesk', Arial, sans-serif;
+      --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
       --max-w: 800px;
-      --section-gap: 80px;
+      --section-gap: 72px;
+      color-scheme: dark;
     }
 
-    [data-theme="sepia"] {
-      --bg: #f0e8d8;
-      --tag-bg: #e4dccb;
-      --border: #c8c0ae;
-      --bg-card-muted: #ddd6c4;
+    [data-theme="night"] {
+      --bg: #14161a;
+      --bg-card: #6b1232;
+      --text-muted: #a9b1bb;
+      --border: #323842;
+    }
+
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--lamp);
+      outline-offset: 3px;
     }
 
     body {
@@ -72,13 +84,13 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0;
       cursor: pointer;
     }
 
-    .nav-logo svg { width: 24px; height: 24px; }
+    .nav-logo svg { width: 40px; height: 40px; }
 
     .nav-links {
       display: flex;
@@ -87,10 +99,9 @@
     }
 
     .nav-link {
-      font-size: 12px;
+      font-size: 14px;
       font-family: var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       text-decoration: none;
       color: var(--text-muted);
       cursor: pointer;
@@ -108,16 +119,15 @@
     .theme-toggle {
       display: flex;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
       overflow: hidden;
       margin-left: 8px;
     }
 
     .theme-btn {
-      font-size: 11px;
+      font-size: 13px;
       font-family: var(--font-mono);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       padding: 5px 12px;
       border: none;
       cursor: pointer;
@@ -127,8 +137,8 @@
     }
 
     .theme-btn.active {
-      background: var(--text);
-      color: var(--text-inv);
+      background: var(--accent);
+      color: var(--btn-text);
     }
 
     /* MAIN */
@@ -144,16 +154,17 @@
     /* PROJECTS PAGE */
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 400;
+      font-size: clamp(56px, 11vw, 104px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
       margin-top: 60px;
-      line-height: 1.15;
+      line-height: 0.95;
     }
 
     .hero-sub {
       font-family: var(--font-serif);
       font-size: clamp(18px, 2.5vw, 22px);
-      font-weight: 400;
+      font-weight: 500;
       color: var(--text);
       margin-top: 12px;
       opacity: 0.85;
@@ -177,14 +188,14 @@
     .section-title {
       font-family: var(--font-serif);
       font-size: 22px;
-      font-weight: 400;
+      font-weight: 500;
     }
 
     .section-count {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0;
     }
 
     .projects-grid {
@@ -197,7 +208,9 @@
 
     .project-card-hero {
       position: relative;
-      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 12px;
       padding: 24px 28px;
       min-height: 180px;
       display: flex;
@@ -209,20 +222,36 @@
 
     .project-card:hover .project-card-hero { transform: translateY(-2px); }
 
-    .project-card-hero.dark { background: var(--bg-card); color: var(--text-inv); }
-    .project-card-hero.accent { background: var(--bg-card-accent); color: var(--text-inv); }
-    .project-card-hero.muted { background: var(--bg-card-muted); color: var(--text); }
+
+    .card-icon {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      width: 112px;
+      height: 112px;
+      transform: translateY(-50%);
+    }
+
+    .card-icon .lid { fill: var(--lamp); }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card-icon .lid { fill: var(--accent); transition: fill 0.25s; }
+      .project-card:hover .lid, .project-card:focus-visible .lid, .detail-hero .lid { fill: var(--lamp); }
+    }
+
+    .nav-logo .lid { fill: var(--lamp); }
 
     .card-num {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       opacity: 0.6;
     }
 
     .card-title {
       font-family: var(--font-serif);
       font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       margin-top: auto;
     }
 
@@ -237,14 +266,16 @@
     .project-name {
       font-family: var(--font-serif);
       font-size: 17px;
-      font-weight: 600;
+      font-weight: 700;
     }
+
+    /* The card already shows the name, so don't repeat it underneath. */
+    .project-card .project-name { display: none; }
 
     .status {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -260,8 +291,8 @@
       display: inline-block;
     }
 
-    .status-dot.shipped { background: #4a8c5c; }
-    .status-dot.in-progress { background: #c49a2a; }
+    .status-dot.shipped { background: #7fd6a2; }
+    .status-dot.in-progress { background: var(--accent); }
     .status-dot.archived { background: #8a8578; }
 
     .project-desc {
@@ -280,12 +311,11 @@
 
     .tag {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       padding: 3px 10px;
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: 6px;
       color: var(--tag-text);
       background: var(--tag-bg);
     }
@@ -296,9 +326,8 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
       text-decoration: none;
       cursor: pointer;
@@ -309,7 +338,10 @@
     .back-link:hover { color: var(--text); }
 
     .detail-hero {
-      border-radius: 8px;
+      position: relative;
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 12px;
       padding: 32px 36px;
       min-height: 220px;
       display: flex;
@@ -318,9 +350,6 @@
       margin-top: 20px;
     }
 
-    .detail-hero.dark { background: var(--bg-card); color: var(--text-inv); }
-    .detail-hero.accent { background: var(--bg-card-accent); color: var(--text-inv); }
-    .detail-hero.muted { background: var(--bg-card-muted); color: var(--text); }
 
     .detail-hero .card-title {
       font-size: clamp(28px, 4vw, 40px);
@@ -333,23 +362,23 @@
     .detail-title {
       font-family: var(--font-serif);
       font-size: clamp(28px, 4vw, 38px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       margin-top: 8px;
     }
 
     .detail-subtitle {
       font-family: var(--font-serif);
       font-size: clamp(18px, 2.5vw, 22px);
-      font-weight: 400;
+      font-weight: 500;
       margin-top: 10px;
       opacity: 0.85;
     }
 
     .detail-section-label {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--accent);
       margin-top: 48px;
       padding-bottom: 12px;
@@ -385,9 +414,8 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
       overflow: hidden;
       position: relative;
@@ -397,7 +425,7 @@
 
     .screen-label {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-muted);
       margin-top: 8px;
     }
@@ -417,9 +445,8 @@
 
     .info-label {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
     }
 
@@ -440,22 +467,21 @@
       width: 100%;
       margin-top: 24px;
       padding: 16px;
-      background: var(--bg-card-accent);
-      color: var(--text-inv);
+      background: var(--btn-bg);
+      color: var(--btn-text);
       font-family: var(--font-mono);
       font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       text-align: center;
       text-decoration: none;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       transition: opacity 0.2s;
     }
 
     .cta-btn:hover { opacity: 0.9; }
-    .cta-btn.private { background: var(--text-muted); cursor: default; }
+    .cta-btn.private { background: transparent; color: var(--text-muted); border: 1px solid var(--border); cursor: default; }
 
     /* RESUME PAGE */
     .resume-layout {
@@ -468,7 +494,8 @@
     .resume-name {
       font-family: var(--font-serif);
       font-size: clamp(32px, 4.5vw, 46px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       line-height: 1.15;
     }
 
@@ -482,9 +509,8 @@
 
     .resume-sidebar-label {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
       margin-top: 28px;
     }
@@ -508,9 +534,8 @@
       padding: 10px 20px;
       border: 1px solid var(--text);
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       text-decoration: none;
       text-align: center;
       color: var(--text);
@@ -518,8 +543,8 @@
     }
 
     .sidebar-link-btn:hover {
-      background: var(--text);
-      color: var(--text-inv);
+      background: var(--accent);
+      color: var(--btn-text);
     }
 
     .exp-entry {
@@ -532,16 +557,16 @@
 
     .exp-date {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-muted);
-      letter-spacing: 0.03em;
+      letter-spacing: 0;
       white-space: nowrap;
     }
 
     .exp-title {
       font-family: var(--font-serif);
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.35;
     }
 
@@ -586,7 +611,8 @@
     .about-title {
       font-family: var(--font-serif);
       font-size: clamp(32px, 4.5vw, 46px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
     }
 
     .about-intro {
@@ -619,9 +645,8 @@
 
     .footer-name {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
     }
 
@@ -632,9 +657,8 @@
 
     .footer-links a {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
       text-decoration: none;
       transition: color 0.2s;
@@ -655,12 +679,17 @@
       .screens-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+
     @media (max-width: 480px) {
+      .card-icon { width: 88px; height: 88px; right: 20px; }
       nav { flex-wrap: wrap; gap: 10px; }
-      .nav-logo { font-size: 14px; white-space: nowrap; }
+      .nav-logo { font-size: 20px; white-space: nowrap; }
       .nav-links { gap: 10px; }
-      .nav-link { font-size: 10px; }
-      .theme-btn { padding: 4px 8px; font-size: 10px; }
+      .nav-link { font-size: 13px; }
+      .theme-btn { padding: 4px 8px; font-size: 13px; }
       .screens-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -668,7 +697,7 @@
 <body>
   <nav>
     <a class="nav-logo" onclick="showPage('projects')">
-      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><path d="M14 56 L24 24 L34 56 L44 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><path d="M44 24 L50 24" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><circle cx="56" cy="26" r="6" fill="#b5432a"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" d="M4 6 H15 V10.500 C19 7 25 5 32 5 A28 27 0 0 1 60 32 V59 H49 V33 A17 17 0 0 0 15 33 V59 H4 Z"/><g transform="translate(13.50 24.10) scale(0.578)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
       NaikLabs
     </a>
     <div class="nav-links">
@@ -676,8 +705,8 @@
       <a class="nav-link" data-nav="resume" onclick="showPage('resume')">Resume</a>
       <a class="nav-link" data-nav="about" onclick="showPage('about')">About</a>
       <div class="theme-toggle">
-        <button class="theme-btn active" onclick="setTheme('paper')">Paper</button>
-        <button class="theme-btn" onclick="setTheme('sepia')">Sepia</button>
+        <button class="theme-btn active" onclick="setTheme('claret')">Claret</button>
+        <button class="theme-btn" onclick="setTheme('night')">Night</button>
       </div>
     </div>
   </nav>
@@ -686,7 +715,7 @@
     <!-- PROJECTS LIST -->
     <div id="page-projects" class="page active">
       <h1 class="hero-title">NaikLabs</h1>
-      <p class="hero-sub">Projects, notes and experiments by Ashish Naik.</p>
+      <p class="hero-sub">Small tools for daily annoyances. Built by Ash, so you don't have to.</p>
 
       <div class="section-header">
         <div><span class="section-num">01</span><span class="section-title">Projects</span></div>
@@ -695,7 +724,7 @@
 
       <div class="projects-grid">
         <div class="project-card" onclick="showProject('mindle')">
-          <div class="project-card-hero dark">
+          <div class="project-card-hero">
             <span class="card-num">01</span>
             <span class="card-title">Mindle</span>
           </div>
@@ -708,7 +737,7 @@
         </div>
 
         <div class="project-card" onclick="showProject('puffer')">
-          <div class="project-card-hero accent">
+          <div class="project-card-hero">
             <span class="card-num">02</span>
             <span class="card-title">PufferProperties</span>
           </div>
@@ -721,8 +750,9 @@
         </div>
 
         <div class="project-card" onclick="showProject('meal')">
-          <div class="project-card-hero muted">
+          <div class="project-card-hero">
             <span class="card-num">03</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 13 A23.500 23.500 0 1 1 31.900 13 Z M33 11 C33 4.500 39 1 46 1 C46 7.500 41 11 33 11 Z M32 20.0 L46.29 28.25 V44.75 L32 53.0 L17.71 44.75 V28.25 Z"/><g transform="translate(15.87 20.37) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Greengrocer</span>
           </div>
           <div class="project-meta">
@@ -734,8 +764,9 @@
         </div>
 
         <div class="project-card" onclick="showProject('parkrun')">
-          <div class="project-card-hero muted">
+          <div class="project-card-hero">
             <span class="card-num">04</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M17 3 H24 C24 12 40 12 40 3 H47 L48 15 C49 20 52 22 57 23 V61 H7 V23 C12 22 15 20 16 15 Z M32 23.5 L46.29 31.75 V48.25 L32 56.5 L17.71 48.25 V31.75 Z"/><g transform="translate(15.87 23.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Parkrun-Pioneer</span>
           </div>
           <div class="project-meta">
@@ -747,8 +778,9 @@
         </div>
 
         <div class="project-card" onclick="showProject('habible')">
-          <div class="project-card-hero muted">
+          <div class="project-card-hero">
             <span class="card-num">05</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 3 A29 29 0 1 1 31.900 3 Z M48.21 40.32 L57.30 45.57 L56.40 47.13 L47.31 41.88 Z M41.88 47.31 L47.13 56.40 L45.57 57.30 L40.32 48.21 Z M23.68 48.21 L18.43 57.30 L16.87 56.40 L22.12 47.31 Z M16.69 41.88 L7.60 47.13 L6.70 45.57 L15.79 40.32 Z M15.79 23.68 L6.70 18.43 L7.60 16.87 L16.69 22.12 Z M22.12 16.69 L16.87 7.60 L18.43 6.70 L23.68 15.79 Z M40.32 15.79 L45.57 6.70 L47.13 7.60 L41.88 16.69 Z M47.31 22.12 L56.40 16.87 L57.30 18.43 L48.21 23.68 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">HA-Harbour</span>
           </div>
           <div class="project-meta">
@@ -759,8 +791,9 @@
           <div class="tags"><span class="tag">YAML</span><span class="tag">Home Assistant</span></div>
         </div>
         <div class="project-card" onclick="showProject('gpx-exporter')">
-          <div class="project-card-hero dark">
+          <div class="project-card-hero">
             <span class="card-num">06</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M1 59 L26 4 L41 24 L46 17 L63 59 Z M30 25.5 L42.99 33.00 V48.00 L30 55.5 L17.01 48.00 V33.00 Z"/><g transform="translate(15.60 26.10) scale(0.45)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Tracer</span>
           </div>
           <div class="project-meta">
@@ -771,8 +804,9 @@
           <div class="tags"><span class="tag">Next.js</span><span class="tag">Cloudflare Workers</span><span class="tag">Strava API</span></div>
         </div>
         <div class="project-card" onclick="showProject('crossword-generator')">
-          <div class="project-card-hero dark">
+          <div class="project-card-hero">
             <span class="card-num">07</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M4 4 H46 V18 H60 V60 H18 V46 H4 Z M17.200 4 H18.800 V17.200 H17.200 Z M4 17.200 H18.800 V18.800 H4 Z M45.200 46.800 H46.800 V60 H45.200 Z M45.200 45.200 H60 V46.800 H45.200 Z M31.200 4 H32.800 V12 H31.200 Z M31.200 52 H32.800 V60 H31.200 Z M4 31.200 H14 V32.800 H4 Z M50 31.200 H60 V32.800 H50 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Gridword</span>
           </div>
           <div class="project-meta">
@@ -788,7 +822,7 @@
     <!-- PROJECT DETAIL: MINDLE -->
     <div id="page-mindle" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero dark">
+      <div class="detail-hero">
         <span class="card-num">01</span>
         <span class="card-title">Mindle</span>
       </div>
@@ -820,7 +854,7 @@
     <!-- PROJECT DETAIL: PUFFER PROPERTIES -->
     <div id="page-puffer" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero accent">
+      <div class="detail-hero">
         <span class="card-num">02</span>
         <span class="card-title">PufferProperties</span>
       </div>
@@ -856,9 +890,10 @@
     <!-- PROJECT DETAIL: MEAL PLANNER -->
     <div id="page-meal" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero muted">
+      <div class="detail-hero">
         <span class="card-num">03</span>
-        <span class="card-title">Greengrocer</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 13 A23.500 23.500 0 1 1 31.900 13 Z M33 11 C33 4.500 39 1 46 1 C46 7.500 41 11 33 11 Z M32 20.0 L46.29 28.25 V44.75 L32 53.0 L17.71 44.75 V28.25 Z"/><g transform="translate(15.87 20.37) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Greengrocer</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot in-progress"></span>In Progress</span>
@@ -888,9 +923,10 @@
     <!-- PROJECT DETAIL: INAUGURAL PARKRUN -->
     <div id="page-parkrun" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero muted">
+      <div class="detail-hero">
         <span class="card-num">04</span>
-        <span class="card-title">Parkrun-Pioneer</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M17 3 H24 C24 12 40 12 40 3 H47 L48 15 C49 20 52 22 57 23 V61 H7 V23 C12 22 15 20 16 15 Z M32 23.5 L46.29 31.75 V48.25 L32 56.5 L17.71 48.25 V31.75 Z"/><g transform="translate(15.87 23.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Parkrun-Pioneer</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
@@ -928,9 +964,10 @@
     <!-- PROJECT DETAIL: HA HOUSE BIBLE -->
     <div id="page-habible" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero muted">
+      <div class="detail-hero">
         <span class="card-num">05</span>
-        <span class="card-title">HA-Harbour</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 3 A29 29 0 1 1 31.900 3 Z M48.21 40.32 L57.30 45.57 L56.40 47.13 L47.31 41.88 Z M41.88 47.31 L47.13 56.40 L45.57 57.30 L40.32 48.21 Z M23.68 48.21 L18.43 57.30 L16.87 56.40 L22.12 47.31 Z M16.69 41.88 L7.60 47.13 L6.70 45.57 L15.79 40.32 Z M15.79 23.68 L6.70 18.43 L7.60 16.87 L16.69 22.12 Z M22.12 16.69 L16.87 7.60 L18.43 6.70 L23.68 15.79 Z M40.32 15.79 L45.57 6.70 L47.13 7.60 L41.88 16.69 Z M47.31 22.12 L56.40 16.87 L57.30 18.43 L48.21 23.68 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">HA-Harbour</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Private</span>
@@ -959,9 +996,10 @@
     <!-- PROJECT DETAIL: GPX EXPORTER -->
     <div id="page-gpx-exporter" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero dark">
+      <div class="detail-hero">
         <span class="card-num">06</span>
-        <span class="card-title">Tracer</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M1 59 L26 4 L41 24 L46 17 L63 59 Z M30 25.5 L42.99 33.00 V48.00 L30 55.5 L17.01 48.00 V33.00 Z"/><g transform="translate(15.60 26.10) scale(0.45)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Tracer</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
@@ -992,9 +1030,10 @@
     <!-- PROJECT DETAIL: CROSSWORD GENERATOR -->
     <div id="page-crossword-generator" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero dark">
+      <div class="detail-hero">
         <span class="card-num">07</span>
-        <span class="card-title">Gridword</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M4 4 H46 V18 H60 V60 H18 V46 H4 Z M17.200 4 H18.800 V17.200 H17.200 Z M4 17.200 H18.800 V18.800 H4 Z M45.200 46.800 H46.800 V60 H45.200 Z M45.200 45.200 H60 V46.800 H45.200 Z M31.200 4 H32.800 V12 H31.200 Z M31.200 52 H32.800 V60 H31.200 Z M4 31.200 H14 V32.800 H4 Z M50 31.200 H60 V32.800 H50 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Gridword</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
@@ -1185,10 +1224,10 @@
       <div class="about-layout">
         <div>
           <h1 class="about-title">About</h1>
-          <p class="about-intro">NaikLabs is where the side projects go. Most of them start as a repeated task worth automating and end as something small that runs on its own. A mixture of complete, single user, or in-progress tasks.</p>
+          <p class="about-intro">NaikLabs is where the side projects go. Most start with "I am never doing that by hand again" and end as something small that runs on its own. Some are finished, some have exactly one user, and some are getting there.</p>
 
           <div class="detail-section-label" style="margin-top:48px">Approach</div>
-          <p class="about-body">Every project here is built quickly and deliberately kept small. They were designed to automate or fix items in daily life, so we can spend more time on things that matter.</p>
+          <p class="about-body">Build it quickly, keep it small, fix one thing properly. Then go and do something more fun with the time.</p>
         </div>
 
         <div>
@@ -1202,7 +1241,7 @@
   </main>
 
   <footer>
-    <span class="footer-name">Powered by <a href="https://naiklabs.dev" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">NaikLabs</a></span>
+    <span class="footer-name">A <a href="https://naiklabs.dev" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">NaikLabs</a> project, by Ash</span>
     <div class="footer-links">
       <a href="https://github.com/ADAS-Ash" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/ashnaik86" target="_blank" rel="noopener">LinkedIn</a>
@@ -1231,15 +1270,31 @@
     }
 
     function setTheme(theme) {
-      if (theme === 'sepia') {
-        document.documentElement.setAttribute('data-theme', 'sepia');
+      if (theme === 'night') {
+        document.documentElement.setAttribute('data-theme', 'night');
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
       document.querySelectorAll('.theme-btn').forEach(function(b) {
         b.classList.toggle('active', b.textContent.trim().toLowerCase() === theme);
       });
+      try { localStorage.setItem('naiklabs-theme', theme); } catch (e) {}
     }
+
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('naiklabs-theme'); } catch (e) {}
+      if (saved === 'night' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) setTheme('night');
+    })();
+
+    // Cards and menu items are not real links, so make them work from the keyboard.
+    document.querySelectorAll('.project-card, .nav-link, .nav-logo, .back-link').forEach(function(el) {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
   </script>
   <script src="/naiklabs-egg.js" defer data-name="NaikLabs" data-story="Where the side projects live." data-surprise="confetti" data-tap=".hero-title"></script>
 </body>
