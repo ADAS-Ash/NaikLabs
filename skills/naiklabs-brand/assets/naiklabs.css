@@ -1,0 +1,140 @@
+/* NaikLabs starter styles: tokens, bar, buttons, cards, forms, and the lid that lights up.
+   Day and night follow the device. Add data-theme="light" or "dark" to <html> to force one. */
+
+@font-face { font-family: "Familjen Grotesk"; font-weight: 500; font-display: swap; src: url("fonts/familjen-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; font-display: swap; src: url("fonts/familjen-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Spline Sans Mono"; font-weight: 400; font-display: swap; src: url("fonts/spline-sans-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Spline Sans Mono"; font-weight: 600; font-display: swap; src: url("fonts/spline-sans-mono-600.woff2") format("woff2"); }
+
+:root {
+  /* The palette. These never change. */
+  --nl-claret: #6b1232;
+  --nl-claret-card: #7d1b40;
+  --nl-claret-line: #93385a;
+  --nl-claret-muted: #e0bfcc; /* quiet text on claret */
+  --nl-sky: #a9d8f0;
+  --nl-lamp: #ffc83d; /* the lid or the eye only, on claret or night */
+  --nl-cloud: #f3fafd;
+  --nl-night: #14161a;
+  --nl-night-card: #1f2228;
+  --nl-night-line: #323842;
+
+  --nl-radius: 8px;
+  --nl-radius-card: 12px;
+  --nl-font: "Familjen Grotesk", Arial, sans-serif;
+  --nl-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  /* What each colour does. Style with these. */
+  color-scheme: light;
+  --page: var(--nl-cloud);
+  --card: #ffffff;
+  --soft: #dff1fa; /* selected rows, tinted panels */
+  --line: #dfd3d8;
+  --text: #3a0a1b;
+  --muted: #6d5059;
+  --link: var(--nl-claret);
+  --bar: var(--nl-claret);
+  --bar-line: var(--nl-claret-line);
+  --action: var(--nl-claret);
+  --action-hover: #560e28;
+  --action-line: var(--nl-claret);
+  --on-action: var(--nl-cloud);
+  --warn: #8a4600;
+  --danger: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: var(--nl-night);
+    --card: var(--nl-night-card);
+    --soft: #25404f;
+    --line: var(--nl-night-line);
+    --text: var(--nl-cloud);
+    --muted: #a9b1bb;
+    --link: var(--nl-sky);
+    --bar: var(--nl-night);
+    --bar-line: var(--nl-night-line);
+    --action-hover: var(--nl-claret-card);
+    --action-line: var(--nl-claret-line);
+    --warn: #f0a35e;
+    --danger: #ff9b94;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: var(--nl-night);
+  --card: var(--nl-night-card);
+  --soft: #25404f;
+  --line: var(--nl-night-line);
+  --text: var(--nl-cloud);
+  --muted: #a9b1bb;
+  --link: var(--nl-sky);
+  --bar: var(--nl-night);
+  --bar-line: var(--nl-night-line);
+  --action-hover: var(--nl-claret-card);
+  --action-line: var(--nl-claret-line);
+  --warn: #f0a35e;
+  --danger: #ff9b94;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 500 16px/1.5 var(--nl-font); }
+h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -0.03em; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: 3px; }
+code, time, .mono { font-family: var(--nl-mono); font-weight: 400; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+
+/* The bar across the top: claret by day, near-black at night. */
+.bar { background: var(--bar); color: var(--nl-cloud); border-bottom: 1px solid var(--bar-line); }
+.bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 12px; }
+.bar a { color: var(--nl-cloud); }
+.bar :focus-visible { outline-color: var(--nl-sky); }
+.brand { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-decoration: none; }
+.brand img, .brand svg { width: 48px; height: 48px; }
+.tagline { color: var(--nl-sky); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+/* One main button per screen. On claret it turns sky. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  font: 700 16px/1.2 var(--nl-font); text-decoration: none; white-space: nowrap; cursor: pointer;
+  color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--nl-radius);
+}
+.btn:hover { background: var(--soft); }
+.btn-main { color: var(--on-action); background: var(--action); border-color: var(--action-line); }
+.btn-main:hover { background: var(--action-hover); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.bar .btn { color: var(--nl-cloud); background: transparent; border-color: var(--bar-line); }
+.bar .btn-main { color: var(--nl-claret); background: var(--nl-sky); border-color: var(--nl-sky); }
+
+.card { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--nl-radius-card); }
+.empty { padding: 48px 24px; text-align: center; }
+.tag { display: inline-block; padding: 2px 8px; font: 400 14px/1.5 var(--nl-mono); border: 1px solid var(--line); border-radius: 6px; }
+.notice { padding: 12px 16px; border: 1px solid currentColor; border-radius: var(--nl-radius); color: var(--warn); }
+.notice.error { color: var(--danger); }
+
+label { font-weight: 700; }
+input, select, textarea {
+  width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; color: var(--text);
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--nl-radius);
+}
+input[type="checkbox"], input[type="radio"] { width: 20px; min-height: 20px; accent-color: var(--action); }
+
+.foot { margin-top: 64px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+
+/* The one bit of motion: the lid lights up. Put class="lid" on the lid of an inline mark.
+   It lights on hover or focus, or when the script adds class="lit" (something opened or finished). */
+.lid { fill: var(--nl-lamp); }
+.lights .lid { fill: var(--nl-sky); transition: fill 0.35s; }
+.lights:hover .lid, .lights:focus-visible .lid, .lights.lit .lid { fill: var(--nl-lamp); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .lights .lid { fill: var(--nl-lamp); }
+}
