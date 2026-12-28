@@ -24,6 +24,12 @@
   --nl-font: "Familjen Grotesk", Arial, sans-serif;
   --nl-mono: "Spline Sans Mono", ui-monospace, monospace;
 
+  /* The only four text sizes. In rem, so they grow with the reader's settings. */
+  --size-small: 0.875rem; /* 14 */
+  --size-text: 1rem;      /* 16 */
+  --size-heading: 1.5rem; /* 24 */
+  --size-big: 2.125rem;   /* 34, once per page */
+
   /* What each colour does. Style with these. */
   color-scheme: light;
   --page: var(--nl-cloud);
@@ -80,30 +86,65 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--text); font: 500 16px/1.5 var(--nl-font); }
+body { margin: 0; background: var(--page); color: var(--text); font: 500 var(--size-text)/1.5 var(--nl-font); }
 h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -0.03em; }
-p { margin: 0; }
+h1 { font-size: var(--size-big); }
+h2 { font-size: var(--size-heading); }
+h3 { font-size: var(--size-text); }
+small { font-size: var(--size-small); }
+p { margin: 0; max-width: 56ch; } /* ch is wider than most letters: keeps lines under 80 characters */
 a { color: var(--link); text-underline-offset: 3px; }
 code, time, .mono { font-family: var(--nl-mono); font-weight: 400; }
 .muted { color: var(--muted); }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
-.wrap { width: min(100% - 32px, 1080px); margin-inline: auto; }
+.wrap { width: min(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right), 1080px); margin-inline: auto; }
+
+/* One column on phones, two from 840 px. Put the main thing first: it stays on top on a phone. */
+.columns { display: grid; gap: 24px; align-items: start; }
+.columns > * { min-width: 0; }
+.stack { display: grid; gap: 24px; }
+@media (min-width: 52.5em) { .columns { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
 
 /* The bar across the top: claret by day, near-black at night. */
-.bar { background: var(--bar); color: var(--nl-cloud); border-bottom: 1px solid var(--bar-line); }
+.bar { background: var(--bar); color: var(--nl-cloud); border-bottom: 1px solid var(--bar-line); padding-top: env(safe-area-inset-top); }
 .bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 12px; }
 .bar a { color: var(--nl-cloud); }
 .bar :focus-visible { outline-color: var(--nl-sky); }
-.brand { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 12px; font-size: var(--size-heading); font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-decoration: none; }
 .brand img, .brand svg { width: 48px; height: 48px; }
 .tagline { color: var(--nl-sky); }
 .bar nav { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
 
+/* The 3 to 5 main places. In the top bar on wide screens, along the bottom on phones.
+   Widths are in em, so with very large text it drops back into the top bar and never covers the page. */
+.bar .places { gap: 0 8px; }
+.places a {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px;
+  font-weight: 500; text-decoration: none; border-bottom: 3px solid transparent;
+}
+.places a:hover { text-decoration: underline; }
+.places a[aria-current] { font-weight: 700; border-color: var(--nl-sky); }
+.bar :focus-visible { outline-offset: -3px; }
+@media (max-width: 52.49em) {
+  .bar .places { margin-left: 0; }
+  .places ~ .btn { margin-left: auto; }
+}
+@media screen and (min-width: 20em) and (max-width: 52.49em) {
+  .bar .places {
+    position: fixed; inset: auto 0 0; z-index: 10; gap: 0; background: var(--bar); border-top: 1px solid var(--bar-line);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .places a { flex: 1 1 0; min-height: 56px; padding: 8px 4px; font-size: var(--size-small); border-bottom: 0; border-top: 3px solid transparent; }
+  /* Room for the bar, so it never hides the end of the page or the thing in focus. */
+  body:has(.places) { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+  html:has(.places) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+
 /* One main button per screen. On claret it turns sky. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px;
-  font: 700 16px/1.2 var(--nl-font); text-decoration: none; white-space: nowrap; cursor: pointer;
+  font: 700 var(--size-text)/1.2 var(--nl-font); text-decoration: none; white-space: nowrap; cursor: pointer;
   color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--nl-radius);
 }
 .btn:hover { background: var(--soft); }
@@ -115,7 +156,8 @@ code, time, .mono { font-family: var(--nl-mono); font-weight: 400; }
 
 .card { padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--nl-radius-card); }
 .empty { padding: 48px 24px; text-align: center; }
-.tag { display: inline-block; padding: 2px 8px; font: 400 14px/1.5 var(--nl-mono); border: 1px solid var(--line); border-radius: 6px; }
+.empty p { margin-inline: auto; }
+.tag { display: inline-block; padding: 2px 8px; font: 400 var(--size-small)/1.5 var(--nl-mono); border: 1px solid var(--line); border-radius: 6px; }
 .notice { padding: 12px 16px; border: 1px solid currentColor; border-radius: var(--nl-radius); color: var(--warn); }
 .notice.error { color: var(--danger); }
 
