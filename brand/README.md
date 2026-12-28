@@ -15,8 +15,8 @@ Ash's cube, standing in Naik's doorway: a lowercase n, with a cube whose three f
 | <img src="kit/naiklabs/icon.svg" width="88" alt="NaikLabs"> | <img src="kit/products/trodden/icon.svg" width="88" alt="Trodden"> | <img src="kit/products/ownery/icon.svg" width="88" alt="Ownery"> | <img src="kit/products/tracer/icon.svg" width="88" alt="Tracer"> | <img src="kit/products/greengrocer/icon.svg" width="88" alt="Greengrocer"> | <img src="kit/products/gridword/icon.svg" width="88" alt="Gridword"> |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | NaikLabs | Trodden | Ownery | Tracer | Greengrocer | Gridword |
-| <img src="kit/products/referee/icon.svg" width="88" alt="Referee"> | <img src="kit/products/spectre/icon.svg" width="88" alt="Spectre"> | <img src="kit/products/ha-harbour/icon.svg" width="88" alt="HA-Harbour"> | <img src="kit/products/parkrun-pioneer/icon.svg" width="88" alt="Parkrun-Pioneer"> | <img src="kit/products/strava-yorke/icon.svg" width="88" alt="Strava-Yorke"> | <img src="kit/products/acorn/icon.svg" width="88" alt="Acorn"> |
-| Referee | Spectre | HA-Harbour | Parkrun-Pioneer | Strava-Yorke | Acorn |
+| <img src="kit/products/referee/icon.svg" width="88" alt="Referee"> | <img src="kit/products/spectre/icon.svg" width="88" alt="Spectre"> | <img src="kit/products/ha-harbour/icon.svg" width="88" alt="HA-Harbour"> | <img src="kit/products/parkrun-pioneer/icon.svg" width="88" alt="Parkrun-Pioneer"> | <img src="kit/products/yorke/icon.svg" width="88" alt="Yorke"> | <img src="kit/products/acorn/icon.svg" width="88" alt="Acorn"> |
+| Referee | Spectre | HA-Harbour | Parkrun-Pioneer | Yorke | Acorn |
 
 1. **The yellow lid means a product.** Each product is one solid sky shape with the lit cube inside.
 2. **The ASH cube on its own has no yellow lid.** It is Ash's signature, always in one colour.
