@@ -1,6 +1,6 @@
 # Restyling an existing app
 
-Change how it looks and reads, not how it works. Learned from restyling seven NaikLabs projects in December 2026.
+Change how it looks and reads, not how it works. Where the app breaks a rule in "How it works for people" that needs new behaviour or a new layout (undo, a bottom bar, tables as lists), list it for Ash in the pull request instead of slipping it in. Learned from restyling seven NaikLabs projects in December 2026.
 
 ## Before you touch anything
 
@@ -19,7 +19,7 @@ Change how it looks and reads, not how it works. Learned from restyling seven Na
    header { border-image: conic-gradient(var(--bar) 0 0) fill 0 // 0 100vmax; }
    ```
 
-4. **Fonts**, then sizes. Lift anything under 13 px. The brand font at 700 is wider than most system fonts, so check buttons and tabs that were already tight.
+4. **Fonts**, then sizes. Move everything to 14, 16, 24 and one big size, in rem; nothing goes under 14 px. The brand font at 700 is wider than most system fonts, so check buttons and tabs that were already tight.
 5. **Icon and favicons.** Replace emoji logos.
 6. **Copy.** `docs/JTBD.md` first, then everything that uses the tagline.
 7. **Clear out** hover lifts, gradients, pill buttons, capitals on labels, and yellow donation buttons.

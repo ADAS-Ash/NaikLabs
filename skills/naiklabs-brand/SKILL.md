@@ -14,7 +14,7 @@ Use this to build a new NaikLabs project in the house style, or restyle an exist
 | File | Use |
 |---|---|
 | `assets/naiklabs.css` | Tokens and base styles, day and night. Copy it with `assets/fonts/` |
-| `assets/starter.html` | A plain page using those styles |
+| `assets/starter.html` | A page using those styles, with the phone bottom bar (`.places`) and two columns (`.columns`) |
 | `assets/fonts/` | Familjen Grotesk and Spline Sans Mono, with their licences |
 | `assets/marks/` | Finished marks, for claret or dark backgrounds |
 | `scripts/make_icons.py` | Turns one silhouette into every icon file |
@@ -31,7 +31,7 @@ The illustrated guidelines and full icon files are in the NaikLabs repo, under `
 - Websites are claret edge to edge. Apps people work in have a claret bar with the work on cloud.
 - At night the page and bar go near-black. Main buttons stay claret with a `#93385A` line, links turn sky, and the main button in the bar is sky.
 
-**Type.** Familjen Grotesk, 700 for names and headings (tight, about -0.03em to -0.045em), 500 for text. Spline Sans Mono for code, dates and labels. Text is 16 px, never under 13 px.
+**Type.** Familjen Grotesk, 700 for names and headings (tight, about -0.03em to -0.045em), 500 for text. Spline Sans Mono for code, dates and labels. Text is 16 px, small print 14 px, headings 24 px, and one big size per page (34 px in the starter). Nothing smaller, nothing in between. Write them in rem.
 
 **Shape and layout.** 8 px corners on buttons and fields, 12 px on cards. Space in steps of 8 px. Taps are at least 44 px tall on phones. One main button per screen.
 
@@ -49,6 +49,31 @@ The illustrated guidelines and full icon files are in the NaikLabs repo, under `
 One joke per screen at most. None in errors, money, privacy or bad news.
 
 **Pictures.** Real screenshots with made-up data. Never drawn mock-ups, never real names, receipts, addresses or places from someone's life.
+
+## How it works for people
+
+For phone and web alike:
+
+1. **Answer, next step, evidence**, in that order.
+2. **One thing is biggest.** Units print smaller than their number.
+3. **Four text sizes:** 14, 16, 24 and one big one, in rem.
+4. **Say what's happening:** saving, saved, failed. Show a spinner
+   or page outline after 1 second, and progress after 10.
+5. **Undo beats "Are you sure?"** Ask first only if it can't be undone.
+6. **Show less.** First few rows, then a button for the rest.
+7. **Plain names.** "Weights", not "WeightTraining".
+8. **Nothing by hover or colour alone.** Print the value.
+9. **Design every state:** loading, empty, error, out of date, full.
+
+**Phone:** design first, one column, clear of the notch and home bar.
+Put 3 to 5 main places in a bottom bar. Tables become lists.
+**Web:** two columns from 840 px. Lines under 80 characters.
+Everything works from the keyboard.
+**Figures:** bars, not pies or dials. Say what's estimated, what's
+left out and the date of the newest data.
+**Pictures:** a full-width picture can lead a website. No glass or glows.
+**Check:** 320, 390, 768 and 1280 px, day and night, text at 200%,
+an axe scan, and every sentence with a figure against the data.
 
 ## The mark
 
@@ -82,11 +107,13 @@ It writes `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, 
 
 ## Before you call it done
 
-Open the real thing with made-up data at 1280 px and 390 px, by day and by night, including pop-ups, empty, loading and error states. Check that:
+Open the real thing with made-up data at 320, 390, 768 and 1280 px, by day and by night, and again with text at 200%. Include pop-ups and the loading, empty, error, out of date and full states. Check that:
 
 - nothing scrolls sideways or spills out of its box, and button labels stay on one line
 - every button is readable at night, including any with `white` written straight into the code
 - old accent colours are gone: search for hex codes, not just variable names
+- an axe scan finds nothing, and everything works from the keyboard
+- every sentence with a figure matches the data
 - keyboard focus is visible, and the tests, build and lint give the same results as before, or better
 - the icon loads when signed out
 

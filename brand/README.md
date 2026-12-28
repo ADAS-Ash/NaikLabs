@@ -70,7 +70,7 @@ The same colours on every product. None gets its own accent.
 
 - **Familjen Grotesk:** bold and tight for names and headings, medium for everything you read.
 - **Spline Sans Mono:** code, dates and labels.
-- Text is 16 px, and nothing goes under 13 px.
+- Four sizes, set in rem so they grow with the reader's settings: 14 px for small print, 16 px for text, 24 px for headings, and one big one per page. Nothing smaller, nothing in between.
 
 Both are free under the SIL Open Font License, and the files are in [`assets/fonts`](../skills/naiklabs-brand/assets/fonts/).
 
@@ -80,6 +80,24 @@ Both are free under the SIL Open Font License, and the files are in [`assets/fon
 - Balanced screens: enough to work with, never a wall. Space things in steps of 8 px.
 - One main button per screen. Anything you tap is at least 44 px tall on a phone.
 - One small touch of motion: the lid lights up, sky to yellow, when something opens, finishes or is hovered over. Nothing else bounces, slides or spins. If someone has asked for less motion, it is simply lit.
+
+## How it works for people
+
+For phone and web alike:
+
+1. **Answer, next step, evidence**, in that order.
+2. **One thing is biggest.** Units print smaller than their number.
+3. **Say what's happening:** saving, saved, failed. Show a spinner or page outline after 1 second, and progress after 10.
+4. **Undo beats "Are you sure?"** Ask first only if it can't be undone.
+5. **Show less.** First few rows, then a button for the rest.
+6. **Plain names.** "Weights", not "WeightTraining".
+7. **Nothing by hover or colour alone.** Print the value.
+8. **Design every state:** loading, empty, error, out of date, full.
+
+- **Phone:** designed first. One column, clear of the notch and home bar, 3 to 5 main places in a bottom bar, and tables become lists.
+- **Web:** two columns from 840 px, lines under 80 characters, and everything works from the keyboard.
+- **Figures:** bars, not pies or dials. Say what's estimated, what's left out and the date of the newest data.
+- **Check:** 320, 390, 768 and 1280 px, day and night, text at 200%, an accessibility scan, and every sentence with a figure against the data.
 
 ## Voice
 
@@ -96,7 +114,7 @@ Short words, British spelling, thank people by name. One joke per screen at most
 
 ## Pictures
 
-Real screenshots with made-up data. Never drawn mock-ups, and never real names, receipts, addresses or places from someone's life.
+Real screenshots with made-up data. A full-width picture can lead a website; no glass or glows. Never drawn mock-ups, and never real names, receipts, addresses or places from someone's life.
 
 ## Where it goes
 

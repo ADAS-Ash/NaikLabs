@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Product name: what it does</title>
   <meta name="description" content="The tagline from docs/JTBD.md.">
   <meta name="theme-color" content="#6b1232">
@@ -20,19 +20,29 @@
         Product
       </a>
       <span class="tagline">The tagline goes here.</span>
-      <nav aria-label="Main"><a class="btn" href="#settings">Settings</a><a class="btn btn-main" href="#add">Add a thing</a></nav>
+      <!-- 3 to 5 main places, one word each. Move aria-current to the page you're on. A single page needs no nav: delete it. -->
+      <nav class="places" aria-label="Main"><a href="./" aria-current="page">Home</a><a href="#things">Things</a><a href="#settings">Settings</a></nav>
+      <a class="btn btn-main" href="#add">Add a thing</a>
     </div>
   </header>
 
   <main class="wrap" style="display:grid;gap:24px;padding-block:32px">
-    <h1 style="font-size:34px">What this page is for</h1>
-    <div class="card">
-      <h2 style="font-size:20px">A card</h2>
-      <p class="muted">Quiet text for the details.</p>
-      <p style="margin-top:12px"><span class="tag">28 Dec</span></p>
-    </div>
-    <div class="card empty">
-      <p>Nothing here yet. Say something cheeky about the problem, never the person.</p>
+    <h1>What this page is for</h1>
+    <div class="columns">
+      <div class="stack">
+        <section class="card">
+          <h2>The answer</h2>
+          <p>What people came for, then what to do next.</p>
+          <p style="margin-top:12px"><span class="tag">28 Dec</span></p>
+        </section>
+        <section class="card empty">
+          <p>Nothing here yet. Say something cheeky about the problem, never the person.</p>
+        </section>
+      </div>
+      <aside class="card" aria-label="The evidence">
+        <h2>The evidence</h2>
+        <p class="muted">Quiet text for the details. It sits below on a phone.</p>
+      </aside>
     </div>
   </main>
 

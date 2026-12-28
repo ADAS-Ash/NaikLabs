@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>NaikLabs — small tools for daily annoyances</title>
   <meta name="description" content="Small tools for daily annoyances, built by Ashish Naik. Mindle, Puffer Properties, Greengrocer, Parkrun-Pioneer and more.">
 
@@ -40,6 +40,14 @@
       --max-w: 800px;
       --section-gap: 72px;
       color-scheme: dark;
+
+      /* Four text sizes per page: small, text, heading and one big one. In rem, so they
+         grow with the reader's settings. The home page's big one is the hero. */
+      --size-small: 0.875rem; /* 14 */
+      --size-text: 1rem; /* 16 */
+      --size-heading: 1.5rem; /* 24 */
+      --size-big: clamp(2.125rem, 4.5vw, 2.875rem);
+      --size-hero: clamp(min(3rem, 19vw), 11vw, 6.5rem);
     }
 
     [data-theme="night"] {
@@ -50,7 +58,7 @@
     }
 
     a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-      outline: 3px solid var(--lamp);
+      outline: 3px solid var(--accent);
       outline-offset: 3px;
     }
 
@@ -58,7 +66,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 16px;
+      font-size: var(--size-text);
       line-height: 1.6;
       min-height: 100vh;
       transition: background-color 0.3s ease;
@@ -72,7 +80,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 40px;
+      flex-wrap: wrap;
+      padding: max(12px, env(safe-area-inset-top)) max(40px, env(safe-area-inset-right)) 12px max(40px, env(safe-area-inset-left));
       background: var(--bg);
       border-bottom: 1px solid transparent;
       transition: background-color 0.3s ease;
@@ -85,35 +94,39 @@
       text-decoration: none;
       color: var(--text);
       font-weight: 700;
-      font-size: 22px;
-      letter-spacing: 0;
+      font-size: var(--size-heading);
+      letter-spacing: -0.045em;
+      min-height: 44px;
       cursor: pointer;
     }
 
     .nav-logo svg { width: 40px; height: 40px; }
 
     .nav-links {
+      flex-wrap: wrap;
       display: flex;
       align-items: center;
       gap: 28px;
     }
 
     .nav-link {
-      font-size: 14px;
+      font-size: var(--size-small);
       font-family: var(--font-mono);
       letter-spacing: 0;
       text-decoration: none;
       color: var(--text-muted);
       cursor: pointer;
-      padding-bottom: 2px;
-      border-bottom: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      border-bottom: 3px solid transparent;
       transition: color 0.2s, border-color 0.2s;
     }
 
     .nav-link:hover { color: var(--text); }
     .nav-link.active {
       color: var(--text);
-      border-bottom-color: var(--text);
+      border-bottom-color: var(--accent);
     }
 
     .theme-toggle {
@@ -125,9 +138,10 @@
     }
 
     .theme-btn {
-      font-size: 13px;
+      font-size: var(--size-small);
       font-family: var(--font-mono);
       letter-spacing: 0;
+      min-height: 44px;
       padding: 5px 12px;
       border: none;
       cursor: pointer;
@@ -154,7 +168,7 @@
     /* PROJECTS PAGE */
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(56px, 11vw, 104px);
+      font-size: var(--size-hero);
       font-weight: 700;
       letter-spacing: -0.04em;
       margin-top: 60px;
@@ -163,7 +177,7 @@
 
     .hero-sub {
       font-family: var(--font-serif);
-      font-size: clamp(18px, 2.5vw, 22px);
+      font-size: var(--size-heading);
       font-weight: 500;
       color: var(--text);
       margin-top: 12px;
@@ -180,31 +194,31 @@
 
     .section-num {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: var(--size-small);
       color: var(--accent);
       margin-right: 14px;
     }
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: var(--size-heading);
       font-weight: 500;
     }
 
     .section-count {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       color: var(--text-muted);
       letter-spacing: 0;
     }
 
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
       gap: 32px;
     }
 
-    .project-card { cursor: pointer; }
+    .project-card { cursor: pointer; min-width: 0; }
 
     .project-card-hero {
       position: relative;
@@ -217,10 +231,7 @@
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      transition: transform 0.2s;
     }
-
-    .project-card:hover .project-card-hero { transform: translateY(-2px); }
 
 
     .card-icon {
@@ -243,13 +254,13 @@
 
     .card-num {
       font-family: var(--font-mono);
-      font-size: 14px;
-      opacity: 0.6;
+      font-size: var(--size-small);
+      color: var(--text-muted);
     }
 
     .card-title {
       font-family: var(--font-serif);
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: var(--size-heading);
       font-weight: 700;
       letter-spacing: -0.04em;
       margin-top: auto;
@@ -265,7 +276,7 @@
 
     .project-name {
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: var(--size-text);
       font-weight: 700;
     }
 
@@ -274,7 +285,7 @@
 
     .status {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
       display: flex;
@@ -297,7 +308,7 @@
     .status-dot.archived { background: #8a8578; }
 
     .project-desc {
-      font-size: 15px;
+      font-size: var(--size-text);
       color: var(--text-muted);
       margin-top: 4px;
       font-family: var(--font-serif);
@@ -311,8 +322,10 @@
     }
 
     .tag {
+      max-width: 100%;
+      overflow-wrap: anywhere;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       padding: 3px 10px;
       border: 1px solid var(--border);
@@ -327,12 +340,13 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
       text-decoration: none;
       cursor: pointer;
-      margin-top: 32px;
+      min-height: 44px;
+      margin-top: 24px;
       transition: color 0.2s;
     }
 
@@ -353,7 +367,7 @@
 
 
     .detail-hero .card-title {
-      font-size: clamp(28px, 4vw, 40px);
+      font-size: var(--size-heading);
     }
 
     .detail-status {
@@ -362,7 +376,7 @@
 
     .detail-title {
       font-family: var(--font-serif);
-      font-size: clamp(28px, 4vw, 38px);
+      font-size: var(--size-big);
       font-weight: 700;
       letter-spacing: -0.04em;
       margin-top: 8px;
@@ -370,7 +384,7 @@
 
     .detail-subtitle {
       font-family: var(--font-serif);
-      font-size: clamp(18px, 2.5vw, 22px);
+      font-size: var(--size-heading);
       font-weight: 500;
       margin-top: 10px;
       opacity: 0.85;
@@ -378,7 +392,7 @@
 
     .detail-section-label {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--accent);
       margin-top: 48px;
@@ -388,7 +402,7 @@
 
     .detail-body {
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: var(--size-text);
       line-height: 1.65;
       margin-top: 20px;
       max-width: 620px;
@@ -402,7 +416,7 @@
 
     .screens-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
       gap: 16px;
       margin-top: 16px;
     }
@@ -415,7 +429,7 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
       overflow: hidden;
@@ -428,7 +442,7 @@
 
     .screen-label {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       color: var(--text-muted);
       margin-top: 8px;
     }
@@ -442,20 +456,22 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 0 16px;
+      flex-wrap: wrap;
       padding: 14px 0;
       border-top: 1px solid var(--border);
     }
 
     .info-label {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
     }
 
     .info-value {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: var(--size-text);
       text-align: right;
     }
 
@@ -469,11 +485,12 @@
       display: block;
       width: 100%;
       margin-top: 24px;
-      padding: 16px;
+      padding: 14px 16px;
       background: var(--btn-bg);
       color: var(--btn-text);
-      font-family: var(--font-mono);
-      font-size: 13px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: var(--size-text);
       letter-spacing: 0;
       text-align: center;
       text-decoration: none;
@@ -496,7 +513,7 @@
 
     .resume-name {
       font-family: var(--font-serif);
-      font-size: clamp(32px, 4.5vw, 46px);
+      font-size: var(--size-big);
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.15;
@@ -504,7 +521,7 @@
 
     .resume-summary {
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: var(--size-text);
       line-height: 1.6;
       margin-top: 16px;
       opacity: 0.85;
@@ -512,7 +529,7 @@
 
     .resume-sidebar-label {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
       margin-top: 28px;
@@ -521,8 +538,14 @@
     .resume-sidebar-label:first-child { margin-top: 0; }
 
     .sidebar-item {
-      font-size: 14px;
+      font-size: var(--size-small);
       margin-top: 6px;
+    }
+
+    .sidebar-item a, .info-value a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
 
     .sidebar-item a {
@@ -534,10 +557,12 @@
     .sidebar-link-btn {
       display: block;
       margin-top: 20px;
+      min-height: 44px;
       padding: 10px 20px;
       border: 1px solid var(--text);
+      border-radius: 8px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       text-decoration: none;
       text-align: center;
@@ -560,7 +585,7 @@
 
     .exp-date {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       color: var(--text-muted);
       letter-spacing: 0;
       white-space: nowrap;
@@ -568,13 +593,13 @@
 
     .exp-title {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: var(--size-text);
       font-weight: 700;
       line-height: 1.35;
     }
 
     .exp-org {
-      font-size: 14px;
+      font-size: var(--size-small);
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -588,7 +613,7 @@
       position: relative;
       padding-left: 18px;
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: var(--size-text);
       line-height: 1.55;
       margin-top: 8px;
     }
@@ -613,21 +638,21 @@
 
     .about-title {
       font-family: var(--font-serif);
-      font-size: clamp(32px, 4.5vw, 46px);
+      font-size: var(--size-big);
       font-weight: 700;
       letter-spacing: -0.04em;
     }
 
     .about-intro {
       font-family: var(--font-serif);
-      font-size: clamp(18px, 2.5vw, 22px);
+      font-size: var(--size-heading);
       line-height: 1.55;
       margin-top: 16px;
     }
 
     .about-body {
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: var(--size-text);
       line-height: 1.65;
       margin-top: 20px;
     }
@@ -640,6 +665,7 @@
       margin-top: 120px;
       padding-bottom: 40px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       border-top: 1px solid var(--border);
@@ -648,19 +674,23 @@
 
     .footer-name {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
     }
 
     .footer-links {
       display: flex;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 0 20px;
     }
 
     .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: var(--size-small);
       letter-spacing: 0;
       color: var(--text-muted);
       text-decoration: none;
@@ -671,7 +701,7 @@
 
     /* RESPONSIVE */
     @media (max-width: 768px) {
-      nav { padding: 14px 20px; }
+      nav { padding: max(8px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left)); }
       main { padding: 0 20px; }
       footer { padding: 0 20px; padding-top: 24px; padding-bottom: 32px; }
       .projects-grid { grid-template-columns: 1fr; }
@@ -688,11 +718,12 @@
 
     @media (max-width: 480px) {
       .card-icon { width: 88px; height: 88px; right: 20px; }
-      nav { flex-wrap: wrap; gap: 10px; }
-      .nav-logo { font-size: 20px; white-space: nowrap; }
-      .nav-links { gap: 10px; }
-      .nav-link { font-size: 13px; }
-      .theme-btn { padding: 4px 8px; font-size: 13px; }
+      nav { gap: 4px 10px; }
+      .exp-date { white-space: normal; }
+      .nav-logo { font-size: var(--size-heading); white-space: nowrap; }
+      .nav-links { gap: 0 14px; }
+      .nav-link { font-size: var(--size-small); }
+      .theme-btn { padding: 4px 10px; font-size: var(--size-small); }
       .screens-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -860,7 +891,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
-      <h2 class="detail-title">Mindle</h2>
+      <h1 class="detail-title">Mindle</h1>
       <p class="detail-subtitle">Markdown comment collaboration for Mindle, a quiet place to read Markdown.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">A native macOS e-reader for Markdown files, with highlighting, annotations and full GitHub Flavored Markdown support. Files open the way a book does: one column, no chrome, nothing to configure before reading.</p>
@@ -892,7 +923,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
-      <h2 class="detail-title">PufferProperties</h2>
+      <h1 class="detail-title">PufferProperties</h1>
       <p class="detail-subtitle">A multi-agent property acquisition system.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Puffer runs a multi-agent acquisition system. Every listing we consider is sifted, graded for condition, modelled for cost and yield, and given a verdict against fixed targets — before anyone looks at it.</p>
@@ -929,7 +960,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot in-progress"></span>In Progress</span>
       </div>
-      <h2 class="detail-title">Greengrocer</h2>
+      <h1 class="detail-title">Greengrocer</h1>
       <p class="detail-subtitle">A local-first meal planning app: build a weekly plan from your recipe library, then turn it into a consolidated, aisle-sorted grocery list.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">A local-first meal planning app. Build a weekly plan from your recipe library, then turn it into a consolidated, aisle-sorted grocery list.</p>
@@ -962,7 +993,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
-      <h2 class="detail-title">Parkrun-Pioneer</h2>
+      <h1 class="detail-title">Parkrun-Pioneer</h1>
       <p class="detail-subtitle">A Cloudflare Worker that detects new parkrun events by comparing weekly snapshots, then emails subscribers a personalised distance-sorted report.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Every Friday evening a scheduled Cloudflare Worker fetches the full parkrun events list, compares it against the previous week's snapshot, enriches new entries by scraping each event page for inaugural status, then emails every subscriber a personalised report sorted by distance from their postcode. The web page at inauguralparkrun.naiklabs.dev shows the latest scan results and lets visitors subscribe.</p>
@@ -1000,7 +1031,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Private</span>
       </div>
-      <h2 class="detail-title">HA-Harbour</h2>
+      <h1 class="detail-title">HA-Harbour</h1>
       <p class="detail-subtitle">Home Assistant configuration, versioned and documented.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">A backup and reference for a Home Assistant install — automations, dashboards and integrations kept under version control with the reasoning written down alongside.</p>
@@ -1032,7 +1063,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
-      <h2 class="detail-title">Tracer</h2>
+      <h1 class="detail-title">Tracer</h1>
       <p class="detail-subtitle">Paste a Strava or Komoot URL and download the GPX file.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Strava, Komoot and Garmin make it surprisingly hard to get a plain GPX file out. Tracer takes a URL from any of these services and hands back a downloadable GPX — no clicking through menus, no premium tier required for basic exports.</p>
@@ -1066,7 +1097,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
       </div>
-      <h2 class="detail-title">Gridword</h2>
+      <h1 class="detail-title">Gridword</h1>
       <p class="detail-subtitle">AI-powered crossword puzzles on any topic. Type a theme, get a playable puzzle in seconds.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Enter any topic &mdash; Premier League transfers, space exploration, cooking &mdash; and the app generates a full crossword puzzle with themed words and clues. The grid algorithm scores and places words with strict adjacency rules, then crops to fit. Every puzzle gets a shareable URL, and the whole thing runs with keyboard navigation, a timer, scoring, hints, and dark mode.</p>
@@ -1114,7 +1145,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot coming-soon"></span>Coming soon</span>
       </div>
-      <h2 class="detail-title">Ownery</h2>
+      <h1 class="detail-title">Ownery</h1>
       <p class="detail-subtitle">Where’s the receipt? We’ve got it.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Ownery picks up receipts from your email and photos, and has Claude turn them into a list of what you own. It keeps replacement and second-hand values up to date, shows where each number came from, and warns you when something is worth more than your policy covers.</p>
@@ -1145,7 +1176,7 @@
       <div class="detail-status">
         <span class="status"><span class="status-dot coming-soon"></span>Coming soon</span>
       </div>
-      <h2 class="detail-title">Trodden</h2>
+      <h1 class="detail-title">Trodden</h1>
       <p class="detail-subtitle">Word of mouth, on a map.</p>
       <div class="detail-section-label">What it does</div>
       <p class="detail-body">Trodden syncs everyone’s saved lists into one map you can search by trust: your pins, your friends’, or everyone’s. You keep saving in Google Maps as you do now, and when you try a friend’s place, you send them a postcard.</p>
