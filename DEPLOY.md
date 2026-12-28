@@ -306,11 +306,17 @@ npx --yes wrangler@latest pages deploy . --project-name PROJECT_SUBDOMAIN-naikla
 
 ---
 
+## Updating what is already live
+
+`./go-live.sh` publishes the latest merged naiklabs.dev and Parkrun-Pioneer, and updates Gridword and Greengrocer where they run in Docker. Add a name (`site`, `parkrun`, `gridword` or `greengrocer`) to do just one.
+
+---
+
 ## Project registry
 
 | Project | Subdomain | CF Project Name | Status |
 |---|---|---|---|
-| Inaugural Parkrun | `inauguralparkrun.naiklabs.dev` | `inauguralparkrun-naiklabs` | Live |
+| Parkrun-Pioneer | `parkrun-pioneer.naiklabs.dev` and `inauguralparkrun.naiklabs.dev` | Worker `parkrun-inaugural-scanner` | Live |
 | Mindle | `mindle.naiklabs.dev` | `mindle-naiklabs` | Not started |
 | Puffer Properties | `pufferproperties.co.uk` | *(separate)* | Live |
 | Meal Planner | `mealplanner.naiklabs.dev` | `mealplanner-naiklabs` | Not started |
