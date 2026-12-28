@@ -3,43 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NaikLabs — Projects, notes and experiments by Ashish Naik</title>
-  <meta name="description" content="A portfolio of small, deliberate projects built to automate or fix items in daily life. Mindle, Puffer Properties, Greengrocer, Parkrun-Pioneer and more.">
+  <title>NaikLabs — small tools for daily annoyances</title>
+  <meta name="description" content="Small tools for daily annoyances, built by Ashish Naik. Mindle, Puffer Properties, Greengrocer, Parkrun-Pioneer and more.">
 
   <meta property="og:title" content="NaikLabs">
-  <meta property="og:description" content="Projects, notes and experiments by Ashish Naik. Small tools built to automate or fix items in daily life.">
+  <meta property="og:description" content="Small tools for daily annoyances. Built by Ash, so you don't have to.">
   <meta property="og:image" content="https://naiklabs.dev/preview.png">
   <meta property="og:url" content="https://naiklabs.dev">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'%3E%3Cpath d='M14 56 L24 24 L34 56 L44 24' fill='none' stroke='%231a1815' stroke-width='5' stroke-linecap='square'/%3E%3Cpath d='M44 24 L50 24' stroke='%231a1815' stroke-width='5' stroke-linecap='square'/%3E%3Ccircle cx='56' cy='26' r='6' fill='%23b5432a'/%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap">
+  <meta name="theme-color" content="#6b1232">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg: #faf7f0;
-      --bg-card: #1a1815;
-      --bg-card-accent: #b5432a;
-      --bg-card-muted: #e8e2d6;
-      --text: #1a1815;
-      --text-muted: #8a8578;
-      --text-inv: #faf7f0;
-      --accent: #b5432a;
-      --border: #d6d0c4;
-      --tag-bg: #f0ebe1;
-      --tag-text: #5a5549;
-      --font-serif: 'Georgia', 'Times New Roman', serif;
-      --font-mono: 'SF Mono', 'Fira Code', 'Fira Mono', 'Roboto Mono', monospace;
-      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --bg: #6b1232;
+      --bg-card: #7d1b40;
+      --text: #f3fafd;
+      --text-muted: #e0bfcc;
+      --accent: #a9d8f0;
+      --border: #93385a;
+      --tag-bg: transparent;
+      --tag-text: #f3fafd;
+      --btn-bg: #a9d8f0;
+      --btn-text: #6b1232;
+      --lamp: #ffc83d;
+      --font-serif: 'Familjen Grotesk', Arial, sans-serif;
+      --font-sans: 'Familjen Grotesk', Arial, sans-serif;
+      --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
       --max-w: 800px;
-      --section-gap: 80px;
+      --section-gap: 72px;
+      color-scheme: dark;
     }
 
-    [data-theme="sepia"] {
-      --bg: #f0e8d8;
-      --tag-bg: #e4dccb;
-      --border: #c8c0ae;
-      --bg-card-muted: #ddd6c4;
+    [data-theme="night"] {
+      --bg: #14161a;
+      --bg-card: #6b1232;
+      --text-muted: #a9b1bb;
+      --border: #323842;
+    }
+
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--lamp);
+      outline-offset: 3px;
     }
 
     body {
@@ -72,13 +84,13 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0;
       cursor: pointer;
     }
 
-    .nav-logo svg { width: 24px; height: 24px; }
+    .nav-logo svg { width: 40px; height: 40px; }
 
     .nav-links {
       display: flex;
@@ -87,10 +99,9 @@
     }
 
     .nav-link {
-      font-size: 12px;
+      font-size: 14px;
       font-family: var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       text-decoration: none;
       color: var(--text-muted);
       cursor: pointer;
@@ -108,16 +119,15 @@
     .theme-toggle {
       display: flex;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
       overflow: hidden;
       margin-left: 8px;
     }
 
     .theme-btn {
-      font-size: 11px;
+      font-size: 13px;
       font-family: var(--font-mono);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       padding: 5px 12px;
       border: none;
       cursor: pointer;
@@ -127,8 +137,8 @@
     }
 
     .theme-btn.active {
-      background: var(--text);
-      color: var(--text-inv);
+      background: var(--accent);
+      color: var(--btn-text);
     }
 
     /* MAIN */
@@ -144,16 +154,17 @@
     /* PROJECTS PAGE */
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(36px, 5vw, 52px);
-      font-weight: 400;
+      font-size: clamp(56px, 11vw, 104px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
       margin-top: 60px;
-      line-height: 1.15;
+      line-height: 0.95;
     }
 
     .hero-sub {
       font-family: var(--font-serif);
       font-size: clamp(18px, 2.5vw, 22px);
-      font-weight: 400;
+      font-weight: 500;
       color: var(--text);
       margin-top: 12px;
       opacity: 0.85;
@@ -177,14 +188,14 @@
     .section-title {
       font-family: var(--font-serif);
       font-size: 22px;
-      font-weight: 400;
+      font-weight: 500;
     }
 
     .section-count {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0;
     }
 
     .projects-grid {
@@ -197,7 +208,9 @@
 
     .project-card-hero {
       position: relative;
-      border-radius: 8px;
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 12px;
       padding: 24px 28px;
       min-height: 180px;
       display: flex;
@@ -209,20 +222,36 @@
 
     .project-card:hover .project-card-hero { transform: translateY(-2px); }
 
-    .project-card-hero.dark { background: var(--bg-card); color: var(--text-inv); }
-    .project-card-hero.accent { background: var(--bg-card-accent); color: var(--text-inv); }
-    .project-card-hero.muted { background: var(--bg-card-muted); color: var(--text); }
+
+    .card-icon {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      width: 112px;
+      height: 112px;
+      transform: translateY(-50%);
+    }
+
+    .card-icon .lid { fill: var(--lamp); }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card-icon .lid { fill: var(--accent); transition: fill 0.25s; }
+      .project-card:hover .lid, .project-card:focus-visible .lid, .detail-hero .lid { fill: var(--lamp); }
+    }
+
+    .nav-logo .lid { fill: var(--lamp); }
 
     .card-num {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       opacity: 0.6;
     }
 
     .card-title {
       font-family: var(--font-serif);
       font-size: clamp(24px, 3vw, 32px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       margin-top: auto;
     }
 
@@ -237,14 +266,16 @@
     .project-name {
       font-family: var(--font-serif);
       font-size: 17px;
-      font-weight: 600;
+      font-weight: 700;
     }
+
+    /* The card already shows the name, so don't repeat it underneath. */
+    .project-card .project-name { display: none; }
 
     .status {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -260,8 +291,9 @@
       display: inline-block;
     }
 
-    .status-dot.shipped { background: #4a8c5c; }
-    .status-dot.in-progress { background: #c49a2a; }
+    .status-dot.shipped { background: #7fd6a2; }
+    .status-dot.in-progress { background: var(--accent); }
+    .status-dot.coming-soon { background: transparent; box-shadow: inset 0 0 0 2px #a9d8f0; }
     .status-dot.archived { background: #8a8578; }
 
     .project-desc {
@@ -280,12 +312,11 @@
 
     .tag {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       padding: 3px 10px;
       border: 1px solid var(--border);
-      border-radius: 3px;
+      border-radius: 6px;
       color: var(--tag-text);
       background: var(--tag-bg);
     }
@@ -296,9 +327,8 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
       text-decoration: none;
       cursor: pointer;
@@ -309,7 +339,10 @@
     .back-link:hover { color: var(--text); }
 
     .detail-hero {
-      border-radius: 8px;
+      position: relative;
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 12px;
       padding: 32px 36px;
       min-height: 220px;
       display: flex;
@@ -318,9 +351,6 @@
       margin-top: 20px;
     }
 
-    .detail-hero.dark { background: var(--bg-card); color: var(--text-inv); }
-    .detail-hero.accent { background: var(--bg-card-accent); color: var(--text-inv); }
-    .detail-hero.muted { background: var(--bg-card-muted); color: var(--text); }
 
     .detail-hero .card-title {
       font-size: clamp(28px, 4vw, 40px);
@@ -333,23 +363,23 @@
     .detail-title {
       font-family: var(--font-serif);
       font-size: clamp(28px, 4vw, 38px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       margin-top: 8px;
     }
 
     .detail-subtitle {
       font-family: var(--font-serif);
       font-size: clamp(18px, 2.5vw, 22px);
-      font-weight: 400;
+      font-weight: 500;
       margin-top: 10px;
       opacity: 0.85;
     }
 
     .detail-section-label {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--accent);
       margin-top: 48px;
       padding-bottom: 12px;
@@ -372,7 +402,7 @@
 
     .screens-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
       margin-top: 16px;
     }
@@ -385,19 +415,20 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
       overflow: hidden;
       position: relative;
     }
 
+    .screen-slot a { display: block; width: 100%; }
+    .screen-slot img { width: 100%; height: auto; display: block; }
     .screen-slot svg { width: 100%; height: 100%; display: block; }
 
     .screen-label {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-muted);
       margin-top: 8px;
     }
@@ -417,9 +448,8 @@
 
     .info-label {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
     }
 
@@ -440,22 +470,21 @@
       width: 100%;
       margin-top: 24px;
       padding: 16px;
-      background: var(--bg-card-accent);
-      color: var(--text-inv);
+      background: var(--btn-bg);
+      color: var(--btn-text);
       font-family: var(--font-mono);
       font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0;
       text-align: center;
       text-decoration: none;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       transition: opacity 0.2s;
     }
 
     .cta-btn:hover { opacity: 0.9; }
-    .cta-btn.private { background: var(--text-muted); cursor: default; }
+    .cta-btn.private { background: transparent; color: var(--text-muted); border: 1px solid var(--border); cursor: default; }
 
     /* RESUME PAGE */
     .resume-layout {
@@ -468,7 +497,8 @@
     .resume-name {
       font-family: var(--font-serif);
       font-size: clamp(32px, 4.5vw, 46px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       line-height: 1.15;
     }
 
@@ -482,9 +512,8 @@
 
     .resume-sidebar-label {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       color: var(--text-muted);
       margin-top: 28px;
     }
@@ -508,9 +537,8 @@
       padding: 10px 20px;
       border: 1px solid var(--text);
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
       text-decoration: none;
       text-align: center;
       color: var(--text);
@@ -518,8 +546,8 @@
     }
 
     .sidebar-link-btn:hover {
-      background: var(--text);
-      color: var(--text-inv);
+      background: var(--accent);
+      color: var(--btn-text);
     }
 
     .exp-entry {
@@ -532,16 +560,16 @@
 
     .exp-date {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--text-muted);
-      letter-spacing: 0.03em;
+      letter-spacing: 0;
       white-space: nowrap;
     }
 
     .exp-title {
       font-family: var(--font-serif);
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.35;
     }
 
@@ -586,7 +614,8 @@
     .about-title {
       font-family: var(--font-serif);
       font-size: clamp(32px, 4.5vw, 46px);
-      font-weight: 400;
+      font-weight: 700;
+      letter-spacing: -0.04em;
     }
 
     .about-intro {
@@ -619,9 +648,8 @@
 
     .footer-name {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
     }
 
@@ -632,9 +660,8 @@
 
     .footer-links a {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0;
       color: var(--text-muted);
       text-decoration: none;
       transition: color 0.2s;
@@ -655,12 +682,17 @@
       .screens-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+
     @media (max-width: 480px) {
+      .card-icon { width: 88px; height: 88px; right: 20px; }
       nav { flex-wrap: wrap; gap: 10px; }
-      .nav-logo { font-size: 14px; white-space: nowrap; }
+      .nav-logo { font-size: 20px; white-space: nowrap; }
       .nav-links { gap: 10px; }
-      .nav-link { font-size: 10px; }
-      .theme-btn { padding: 4px 8px; font-size: 10px; }
+      .nav-link { font-size: 13px; }
+      .theme-btn { padding: 4px 8px; font-size: 13px; }
       .screens-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -668,7 +700,7 @@
 <body>
   <nav>
     <a class="nav-logo" onclick="showPage('projects')">
-      <svg viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg"><path d="M14 56 L24 24 L34 56 L44 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><path d="M44 24 L50 24" stroke="currentColor" stroke-width="5" stroke-linecap="square"/><circle cx="56" cy="26" r="6" fill="#b5432a"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" d="M4 6 H15 V10.500 C19 7 25 5 32 5 A28 27 0 0 1 60 32 V59 H49 V33 A17 17 0 0 0 15 33 V59 H4 Z"/><g transform="translate(13.50 24.10) scale(0.578)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
       NaikLabs
     </a>
     <div class="nav-links">
@@ -676,8 +708,8 @@
       <a class="nav-link" data-nav="resume" onclick="showPage('resume')">Resume</a>
       <a class="nav-link" data-nav="about" onclick="showPage('about')">About</a>
       <div class="theme-toggle">
-        <button class="theme-btn active" onclick="setTheme('paper')">Paper</button>
-        <button class="theme-btn" onclick="setTheme('sepia')">Sepia</button>
+        <button class="theme-btn active" onclick="setTheme('claret')">Claret</button>
+        <button class="theme-btn" onclick="setTheme('night')">Night</button>
       </div>
     </div>
   </nav>
@@ -686,16 +718,16 @@
     <!-- PROJECTS LIST -->
     <div id="page-projects" class="page active">
       <h1 class="hero-title">NaikLabs</h1>
-      <p class="hero-sub">Projects, notes and experiments by Ashish Naik.</p>
+      <p class="hero-sub">Small tools for daily annoyances. Built by Ash, so you don't have to.</p>
 
       <div class="section-header">
         <div><span class="section-num">01</span><span class="section-title">Projects</span></div>
-        <span class="section-count">7 entries</span>
+        <span class="section-count">9 entries</span>
       </div>
 
       <div class="projects-grid">
         <div class="project-card" onclick="showProject('mindle')">
-          <div class="project-card-hero dark">
+          <div class="project-card-hero">
             <span class="card-num">01</span>
             <span class="card-title">Mindle</span>
           </div>
@@ -708,7 +740,7 @@
         </div>
 
         <div class="project-card" onclick="showProject('puffer')">
-          <div class="project-card-hero accent">
+          <div class="project-card-hero">
             <span class="card-num">02</span>
             <span class="card-title">PufferProperties</span>
           </div>
@@ -721,8 +753,9 @@
         </div>
 
         <div class="project-card" onclick="showProject('meal')">
-          <div class="project-card-hero muted">
+          <div class="project-card-hero">
             <span class="card-num">03</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 13 A23.500 23.500 0 1 1 31.900 13 Z M33 11 C33 4.500 39 1 46 1 C46 7.500 41 11 33 11 Z M32 20.0 L46.29 28.25 V44.75 L32 53.0 L17.71 44.75 V28.25 Z"/><g transform="translate(15.87 20.37) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Greengrocer</span>
           </div>
           <div class="project-meta">
@@ -730,12 +763,13 @@
             <span class="status"><span class="status-dot in-progress"></span>In Progress</span>
           </div>
           <p class="project-desc">A local-first meal planning app: build a weekly plan from your recipe library, then turn it into a consolidated, aisle-sorted grocery list.</p>
-          <div class="tags"><span class="tag">Python</span><span class="tag">LLM</span></div>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">SQLite</span></div>
         </div>
 
         <div class="project-card" onclick="showProject('parkrun')">
-          <div class="project-card-hero muted">
+          <div class="project-card-hero">
             <span class="card-num">04</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M17 3 H24 C24 12 40 12 40 3 H47 L48 15 C49 20 52 22 57 23 V61 H7 V23 C12 22 15 20 16 15 Z M32 23.5 L46.29 31.75 V48.25 L32 56.5 L17.71 48.25 V31.75 Z"/><g transform="translate(15.87 23.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Parkrun-Pioneer</span>
           </div>
           <div class="project-meta">
@@ -747,8 +781,9 @@
         </div>
 
         <div class="project-card" onclick="showProject('habible')">
-          <div class="project-card-hero muted">
+          <div class="project-card-hero">
             <span class="card-num">05</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 3 A29 29 0 1 1 31.900 3 Z M48.21 40.32 L57.30 45.57 L56.40 47.13 L47.31 41.88 Z M41.88 47.31 L47.13 56.40 L45.57 57.30 L40.32 48.21 Z M23.68 48.21 L18.43 57.30 L16.87 56.40 L22.12 47.31 Z M16.69 41.88 L7.60 47.13 L6.70 45.57 L15.79 40.32 Z M15.79 23.68 L6.70 18.43 L7.60 16.87 L16.69 22.12 Z M22.12 16.69 L16.87 7.60 L18.43 6.70 L23.68 15.79 Z M40.32 15.79 L45.57 6.70 L47.13 7.60 L41.88 16.69 Z M47.31 22.12 L56.40 16.87 L57.30 18.43 L48.21 23.68 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">HA-Harbour</span>
           </div>
           <div class="project-meta">
@@ -759,8 +794,9 @@
           <div class="tags"><span class="tag">YAML</span><span class="tag">Home Assistant</span></div>
         </div>
         <div class="project-card" onclick="showProject('gpx-exporter')">
-          <div class="project-card-hero dark">
+          <div class="project-card-hero">
             <span class="card-num">06</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M1 59 L26 4 L41 24 L46 17 L63 59 Z M30 25.5 L42.99 33.00 V48.00 L30 55.5 L17.01 48.00 V33.00 Z"/><g transform="translate(15.60 26.10) scale(0.45)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Tracer</span>
           </div>
           <div class="project-meta">
@@ -771,8 +807,9 @@
           <div class="tags"><span class="tag">Next.js</span><span class="tag">Cloudflare Workers</span><span class="tag">Strava API</span></div>
         </div>
         <div class="project-card" onclick="showProject('crossword-generator')">
-          <div class="project-card-hero dark">
+          <div class="project-card-hero">
             <span class="card-num">07</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M4 4 H46 V18 H60 V60 H18 V46 H4 Z M17.200 4 H18.800 V17.200 H17.200 Z M4 17.200 H18.800 V18.800 H4 Z M45.200 46.800 H46.800 V60 H45.200 Z M45.200 45.200 H60 V46.800 H45.200 Z M31.200 4 H32.800 V12 H31.200 Z M31.200 52 H32.800 V60 H31.200 Z M4 31.200 H14 V32.800 H4 Z M50 31.200 H60 V32.800 H50 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
             <span class="card-title">Gridword</span>
           </div>
           <div class="project-meta">
@@ -782,13 +819,41 @@
           <p class="project-desc">AI-powered crossword puzzles on any topic. Docker + Cloudflare Tunnel + LLM provider switching.</p>
           <div class="tags"><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">Docker</span></div>
         </div>
+
+        <div class="project-card" onclick="showProject('ownery')">
+          <div class="project-card-hero">
+            <span class="card-num">08</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 3 L59 26 V58 H5 V26 Z M32 20.5 L46.29 28.75 V45.25 L32 53.5 L17.71 45.25 V28.75 Z"/><g transform="translate(15.87 20.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Ownery</span>
+          </div>
+          <div class="project-meta">
+            <span class="project-name">Ownery</span>
+            <span class="status"><span class="status-dot coming-soon"></span>Coming soon</span>
+          </div>
+          <p class="project-desc">A home inventory that collects your receipts, keeps today’s value of everything you own, and builds the insurance claim pack in one click.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Claude</span></div>
+        </div>
+
+        <div class="project-card" onclick="showProject('trodden')">
+          <div class="project-card-hero">
+            <span class="card-num">09</span>
+            <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 62 L14.500 42 A23.500 23.500 0 1 1 49.500 42 Z M32 10.0 L46.29 18.25 V34.75 L32 43.0 L17.71 34.75 V18.25 Z"/><g transform="translate(15.87 10.37) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Trodden</span>
+          </div>
+          <div class="project-meta">
+            <span class="project-name">Trodden</span>
+            <span class="status"><span class="status-dot coming-soon"></span>Coming soon</span>
+          </div>
+          <p class="project-desc">Turns the Google Maps pins you and your friends already keep into one trusted, searchable map.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Google Maps</span></div>
+        </div>
       </div>
     </div>
 
     <!-- PROJECT DETAIL: MINDLE -->
     <div id="page-mindle" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero dark">
+      <div class="detail-hero">
         <span class="card-num">01</span>
         <span class="card-title">Mindle</span>
       </div>
@@ -820,7 +885,7 @@
     <!-- PROJECT DETAIL: PUFFER PROPERTIES -->
     <div id="page-puffer" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero accent">
+      <div class="detail-hero">
         <span class="card-num">02</span>
         <span class="card-title">PufferProperties</span>
       </div>
@@ -856,9 +921,10 @@
     <!-- PROJECT DETAIL: MEAL PLANNER -->
     <div id="page-meal" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero muted">
+      <div class="detail-hero">
         <span class="card-num">03</span>
-        <span class="card-title">Greengrocer</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 13 A23.500 23.500 0 1 1 31.900 13 Z M33 11 C33 4.500 39 1 46 1 C46 7.500 41 11 33 11 Z M32 20.0 L46.29 28.25 V44.75 L32 53.0 L17.71 44.75 V28.25 Z"/><g transform="translate(15.87 20.37) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Greengrocer</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot in-progress"></span>In Progress</span>
@@ -871,9 +937,9 @@
       <p class="detail-body">Weekly planning is a chore with a fixed shape, which makes it a good thing to automate end to end.</p>
       <div class="detail-section-label screens-header"><span>Screens</span><span class="section-count">3 views</span></div>
       <div class="screens-grid">
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#faf7f0"/><text x="14" y="16" fill="#1a1815" font-size="7" font-family="Georgia" font-weight="400">Week of 2 Sep</text><g transform="translate(10,22)"><rect width="24" height="100" rx="2" fill="#f0ebe1"/><text x="12" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">MON</text><rect x="2" y="14" width="20" height="14" rx="2" fill="#b5432a" opacity="0.15"/><rect x="4" y="17" width="14" height="2" rx="0.5" fill="#b5432a" opacity="0.6"/><rect x="4" y="21" width="10" height="1.5" rx="0.5" fill="#8a8578"/><rect x="2" y="32" width="20" height="14" rx="2" fill="#4a8c5c" opacity="0.1"/><rect x="4" y="35" width="14" height="2" rx="0.5" fill="#4a8c5c"/><rect x="4" y="39" width="10" height="1.5" rx="0.5" fill="#8a8578"/></g><g transform="translate(38,22)"><rect width="24" height="100" rx="2" fill="#f0ebe1"/><text x="12" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">TUE</text><rect x="2" y="14" width="20" height="14" rx="2" fill="#4a8c5c" opacity="0.1"/><rect x="2" y="32" width="20" height="14" rx="2" fill="#b5432a" opacity="0.15"/></g><g transform="translate(66,22)"><rect width="24" height="100" rx="2" fill="#f0ebe1"/><text x="12" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">WED</text><rect x="2" y="14" width="20" height="14" rx="2" fill="#b5432a" opacity="0.15"/><rect x="2" y="32" width="20" height="14" rx="2" fill="#4a8c5c" opacity="0.1"/></g><g transform="translate(94,22)"><rect width="24" height="100" rx="2" fill="#f0ebe1"/><text x="12" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">THU</text><rect x="2" y="14" width="20" height="14" rx="2" fill="#4a8c5c" opacity="0.1"/></g><g transform="translate(122,22)"><rect width="24" height="100" rx="2" fill="#f0ebe1"/><text x="12" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">FRI</text><rect x="2" y="14" width="20" height="14" rx="2" fill="#b5432a" opacity="0.15"/><rect x="2" y="32" width="20" height="14" rx="2" fill="#b5432a" opacity="0.15"/></g><g transform="translate(150,22)"><rect width="24" height="100" rx="2" fill="#e8e2d6"/><text x="12" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">SAT</text></g><g transform="translate(178,22)"><rect width="18" height="100" rx="2" fill="#e8e2d6"/><text x="9" y="10" text-anchor="middle" fill="#8a8578" font-size="5" font-family="monospace">SUN</text></g></svg></div><p class="screen-label">Week view</p></div>
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#faf7f0"/><text x="14" y="18" fill="#1a1815" font-size="7" font-family="Georgia">Add Recipe</text><rect x="14" y="26" width="172" height="16" rx="3" fill="#fff" stroke="#d6d0c4" stroke-width="0.5"/><text x="20" y="37" fill="#8a8578" font-size="5.5" font-family="sans-serif">Paste recipe URL or text...</text><rect x="14" y="50" width="172" height="0.5" fill="#d6d0c4"/><text x="14" y="62" fill="#8a8578" font-size="5" font-family="monospace">INGREDIENTS</text><rect x="14" y="68" width="120" height="3" rx="1" fill="#1a1815" opacity="0.7"/><rect x="14" y="76" width="100" height="3" rx="1" fill="#1a1815" opacity="0.7"/><rect x="14" y="84" width="110" height="3" rx="1" fill="#1a1815" opacity="0.7"/><rect x="14" y="92" width="90" height="3" rx="1" fill="#1a1815" opacity="0.7"/><rect x="14" y="100" width="105" height="3" rx="1" fill="#1a1815" opacity="0.7"/><rect x="14" y="114" width="60" height="16" rx="3" fill="#b5432a"/><text x="44" y="125" text-anchor="middle" fill="#faf7f0" font-size="6" font-family="monospace">SAVE</text></svg></div><p class="screen-label">Recipe intake</p></div>
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#faf7f0"/><text x="14" y="18" fill="#1a1815" font-size="7" font-family="Georgia">Shopping List</text><text x="14" y="30" fill="#b5432a" font-size="5" font-family="monospace">PRODUCE</text><rect x="14" y="34" width="7" height="7" rx="1" fill="none" stroke="#d6d0c4" stroke-width="0.8"/><line x1="16" y1="37.5" x2="19" y2="39.5" stroke="#4a8c5c" stroke-width="1"/><line x1="19" y1="39.5" x2="23" y2="34.5" stroke="#4a8c5c" stroke-width="1"/><text x="26" y="40" fill="#8a8578" font-size="5.5" font-family="sans-serif" text-decoration="line-through">Onions x3</text><rect x="14" y="46" width="7" height="7" rx="1" fill="none" stroke="#d6d0c4" stroke-width="0.8"/><text x="26" y="52" fill="#1a1815" font-size="5.5" font-family="sans-serif">Peppers x2</text><rect x="14" y="58" width="7" height="7" rx="1" fill="none" stroke="#d6d0c4" stroke-width="0.8"/><text x="26" y="64" fill="#1a1815" font-size="5.5" font-family="sans-serif">Garlic x1</text><text x="14" y="80" fill="#b5432a" font-size="5" font-family="monospace">DAIRY</text><rect x="14" y="84" width="7" height="7" rx="1" fill="none" stroke="#d6d0c4" stroke-width="0.8"/><text x="26" y="90" fill="#1a1815" font-size="5.5" font-family="sans-serif">Milk 2L</text><rect x="14" y="96" width="7" height="7" rx="1" fill="none" stroke="#d6d0c4" stroke-width="0.8"/><text x="26" y="102" fill="#1a1815" font-size="5.5" font-family="sans-serif">Cheddar 200g</text><text x="14" y="118" fill="#b5432a" font-size="5" font-family="monospace">PANTRY</text><rect x="14" y="122" width="7" height="7" rx="1" fill="none" stroke="#d6d0c4" stroke-width="0.8"/><text x="26" y="128" fill="#1a1815" font-size="5.5" font-family="sans-serif">Pasta 500g</text></svg></div><p class="screen-label">Shopping list</p></div>
+        <div><div class="screen-slot"><a href="screens/greengrocer-plan.webp" target="_blank" rel="noopener"><img src="screens/greengrocer-plan.webp" width="1375" height="963" loading="lazy" alt="The weekly planner, with meals set for each day"></a></div><p class="screen-label">Weekly planner</p></div>
+        <div><div class="screen-slot"><a href="screens/greengrocer-list.webp" target="_blank" rel="noopener"><img src="screens/greengrocer-list.webp" width="1375" height="963" loading="lazy" alt="A grocery list sorted by aisle"></a></div><p class="screen-label">Grocery list</p></div>
+        <div><div class="screen-slot"><a href="screens/greengrocer-recipes.webp" target="_blank" rel="noopener"><img src="screens/greengrocer-recipes.webp" width="1375" height="963" loading="lazy" alt="The recipe library in dark mode"></a></div><p class="screen-label">Recipes, at night</p></div>
       </div>
       <div class="info-table">
         <div class="info-row"><span class="info-label">Status</span><span class="info-value">In progress</span></div>
@@ -881,16 +947,17 @@
         <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Private</span></div>
         <div class="info-row"><span class="info-label">Source</span><span class="info-value">Private repository</span></div>
       </div>
-      <div class="tags" style="margin-top:20px"><span class="tag">Python</span><span class="tag">LLM</span></div>
+      <div class="tags" style="margin-top:20px"><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">SQLite</span></div>
       <div class="cta-btn private">Private Repository</div>
     </div>
 
     <!-- PROJECT DETAIL: INAUGURAL PARKRUN -->
     <div id="page-parkrun" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero muted">
+      <div class="detail-hero">
         <span class="card-num">04</span>
-        <span class="card-title">Parkrun-Pioneer</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M17 3 H24 C24 12 40 12 40 3 H47 L48 15 C49 20 52 22 57 23 V61 H7 V23 C12 22 15 20 16 15 Z M32 23.5 L46.29 31.75 V48.25 L32 56.5 L17.71 48.25 V31.75 Z"/><g transform="translate(15.87 23.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Parkrun-Pioneer</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
@@ -898,7 +965,7 @@
       <h2 class="detail-title">Parkrun-Pioneer</h2>
       <p class="detail-subtitle">A Cloudflare Worker that detects new parkrun events by comparing weekly snapshots, then emails subscribers a personalised distance-sorted report.</p>
       <div class="detail-section-label">What it does</div>
-      <p class="detail-body">Every Friday evening a scheduled Cloudflare Worker fetches the full parkrun events list, compares it against the previous week's snapshot, enriches new entries by scraping each event page for inaugural status, then emails every subscriber a personalised report sorted by distance from their postcode. The web page at parkrun-pioneer.naiklabs.dev shows the latest scan results and lets visitors subscribe.</p>
+      <p class="detail-body">Every Friday evening a scheduled Cloudflare Worker fetches the full parkrun events list, compares it against the previous week's snapshot, enriches new entries by scraping each event page for inaugural status, then emails every subscriber a personalised report sorted by distance from their postcode. The web page at inauguralparkrun.naiklabs.dev shows the latest scan results and lets visitors subscribe.</p>
       <div class="detail-section-label">Why I built it</div>
       <p class="detail-body">Inaugural events are announced in scattered places. One scheduled job collects them into a single answer: which parkruns are about to launch, and how far away are they from me.</p>
       <div class="detail-section-label screens-header"><span>Demo</span></div>
@@ -907,30 +974,28 @@
       </div>
       <div class="detail-section-label screens-header" style="margin-top:32px"><span>Screens</span><span class="section-count">2 views</span></div>
       <div class="screens-grid">
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#1a1a2e"/><rect x="12" y="8" width="176" height="124" rx="4" fill="#16213e"/><text x="100" y="22" text-anchor="middle" fill="#4caf50" font-size="7" font-family="sans-serif" font-weight="600">Inaugural parkrun Scanner</text><text x="100" y="30" fill="#9e9e9e" font-size="4.5" font-family="sans-serif">3 events found near you</text><rect x="20" y="36" width="160" height="0.5" fill="#2a2a4a"/><rect x="20" y="42" width="160" height="14" rx="2" fill="#1a2a3e"/><rect x="24" y="46" width="50" height="3" rx="1" fill="#64b5f6"/><rect x="88" y="45" width="36" height="7" rx="2" fill="#e85d04"/><text x="106" y="51" text-anchor="middle" fill="#fff" font-size="4.5" font-family="monospace">PRE-INAUG</text><text x="160" y="51" text-anchor="end" fill="#9e9e9e" font-size="4.5" font-family="monospace">12 km</text><rect x="20" y="60" width="160" height="14" rx="2" fill="#1a2a3e"/><rect x="24" y="64" width="44" height="3" rx="1" fill="#64b5f6"/><rect x="88" y="63" width="30" height="7" rx="2" fill="#2d8a4e"/><text x="103" y="69" text-anchor="middle" fill="#fff" font-size="4.5" font-family="monospace">EVENT #1</text><text x="160" y="69" text-anchor="end" fill="#9e9e9e" font-size="4.5" font-family="monospace">45 km</text><rect x="20" y="78" width="160" height="14" rx="2" fill="#1a2a3e"/><rect x="24" y="82" width="56" height="3" rx="1" fill="#64b5f6"/><rect x="88" y="81" width="36" height="7" rx="2" fill="#e85d04"/><text x="106" y="87" text-anchor="middle" fill="#fff" font-size="4.5" font-family="monospace">PRE-INAUG</text><text x="160" y="87" text-anchor="end" fill="#9e9e9e" font-size="4.5" font-family="monospace">89 km</text><rect x="20" y="100" width="160" height="24" rx="3" fill="#1b3a1b" stroke="#2d6a3e" stroke-width="0.5"/><text x="100" y="112" text-anchor="middle" fill="#4caf50" font-size="5" font-family="sans-serif">Subscribe for weekly updates</text><text x="100" y="120" text-anchor="middle" fill="#9e9e9e" font-size="4" font-family="sans-serif">Get notified when new events appear near you</text></svg></div><p class="screen-label">Weekly digest</p></div>
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#1a1a2e"/><text x="14" y="18" fill="#4caf50" font-size="6" font-family="monospace" font-weight="600">SCAN LOG</text><rect x="12" y="24" width="176" height="12" rx="2" fill="#2d6a3e" opacity="0.3"/><text x="16" y="32" fill="#4caf50" font-size="4.5" font-family="monospace">18:15 Fetching events.json...</text><circle cx="180" cy="30" r="2" fill="#4caf50"/><rect x="12" y="40" width="176" height="12" rx="2" fill="#16213e"/><text x="16" y="48" fill="#64b5f6" font-size="4.5" font-family="monospace">18:15 842 events, filtered to 734 (UK)</text><rect x="12" y="56" width="176" height="12" rx="2" fill="#16213e"/><text x="16" y="64" fill="#64b5f6" font-size="4.5" font-family="monospace">18:15 Comparing with snapshot...</text><rect x="12" y="72" width="176" height="12" rx="2" fill="#16213e"/><text x="16" y="80" fill="#e85d04" font-size="4.5" font-family="monospace">18:15 3 new events detected!</text><rect x="12" y="88" width="176" height="12" rx="2" fill="#16213e"/><text x="16" y="96" fill="#64b5f6" font-size="4.5" font-family="monospace">18:16 Enriching event pages...</text><rect x="12" y="104" width="176" height="12" rx="2" fill="#16213e"/><text x="16" y="112" fill="#4caf50" font-size="4.5" font-family="monospace">18:16 Report sent to 4 subscribers</text><rect x="12" y="120" width="176" height="12" rx="2" fill="#16213e"/><text x="16" y="128" fill="#9e9e9e" font-size="4.5" font-family="monospace">18:16 Snapshot updated. Done.</text></svg></div><p class="screen-label">Scan process</p></div>
+        <div><div class="screen-slot"><a href="screens/parkrun-results.webp" target="_blank" rel="noopener"><img src="screens/parkrun-results.webp" width="1375" height="963" loading="lazy" alt="New parkrun events listed by distance, with example data"></a></div><p class="screen-label">Weekly results</p></div>
+        <div><div class="screen-slot"><a href="screens/parkrun-home.webp" target="_blank" rel="noopener"><img src="screens/parkrun-home.webp" width="1375" height="963" loading="lazy" alt="The scanner home page in dark mode"></a></div><p class="screen-label">How it works, at night</p></div>
       </div>
       <div class="info-table">
         <div class="info-row"><span class="info-label">Status</span><span class="info-value">Shipped</span></div>
         <div class="info-row"><span class="info-label">Year</span><span class="info-value">2025</span></div>
-        <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Public</span></div>
+        <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Private code, public app</span></div>
         <div class="info-row"><span class="info-label">Live</span>
-          <span class="info-value"><a href="https://parkrun-pioneer.naiklabs.dev" target="_blank" rel="noopener">parkrun-pioneer.naiklabs.dev</a></span>
-        </div>
-        <div class="info-row"><span class="info-label">Source</span>
-          <span class="info-value"><a href="https://github.com/ADAS-Ash/Parkrun-Pioneer" target="_blank" rel="noopener">github.com/ADAS-Ash/Parkrun-Pioneer</a></span>
+          <span class="info-value"><a href="https://inauguralparkrun.naiklabs.dev" target="_blank" rel="noopener">inauguralparkrun.naiklabs.dev</a></span>
         </div>
       </div>
       <div class="tags" style="margin-top:20px"><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Cron</span><span class="tag">Resend</span></div>
-      <a class="cta-btn" href="https://parkrun-pioneer.naiklabs.dev" target="_blank" rel="noopener">Visit Scanner</a>
+      <a class="cta-btn" href="https://inauguralparkrun.naiklabs.dev" target="_blank" rel="noopener">Visit Scanner</a>
     </div>
 
     <!-- PROJECT DETAIL: HA HOUSE BIBLE -->
     <div id="page-habible" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero muted">
+      <div class="detail-hero">
         <span class="card-num">05</span>
-        <span class="card-title">HA-Harbour</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 3 A29 29 0 1 1 31.900 3 Z M48.21 40.32 L57.30 45.57 L56.40 47.13 L47.31 41.88 Z M41.88 47.31 L47.13 56.40 L45.57 57.30 L40.32 48.21 Z M23.68 48.21 L18.43 57.30 L16.87 56.40 L22.12 47.31 Z M16.69 41.88 L7.60 47.13 L6.70 45.57 L15.79 40.32 Z M15.79 23.68 L6.70 18.43 L7.60 16.87 L16.69 22.12 Z M22.12 16.69 L16.87 7.60 L18.43 6.70 L23.68 15.79 Z M40.32 15.79 L45.57 6.70 L47.13 7.60 L41.88 16.69 Z M47.31 22.12 L56.40 16.87 L57.30 18.43 L48.21 23.68 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">HA-Harbour</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Private</span>
@@ -959,9 +1024,10 @@
     <!-- PROJECT DETAIL: GPX EXPORTER -->
     <div id="page-gpx-exporter" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero dark">
+      <div class="detail-hero">
         <span class="card-num">06</span>
-        <span class="card-title">Tracer</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M1 59 L26 4 L41 24 L46 17 L63 59 Z M30 25.5 L42.99 33.00 V48.00 L30 55.5 L17.01 48.00 V33.00 Z"/><g transform="translate(15.60 26.10) scale(0.45)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Tracer</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
@@ -982,19 +1048,20 @@
         <div class="info-row"><span class="info-label">Year</span><span class="info-value">2026</span></div>
         <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Public</span></div>
         <div class="info-row"><span class="info-label">Source</span>
-          <span class="info-value"><a href="https://github.com/ADAS-Ash/Tracer" target="_blank" rel="noopener">github.com/ADAS-Ash/Tracer</a></span>
+          <span class="info-value"><a href="https://github.com/ADAS-Ash/gpx-exporter" target="_blank" rel="noopener">github.com/ADAS-Ash/gpx-exporter</a></span>
         </div>
       </div>
       <div class="tags" style="margin-top:20px"><span class="tag">Next.js</span><span class="tag">Cloudflare Workers</span><span class="tag">Strava API</span></div>
-      <a class="cta-btn" href="https://tracer.naiklabs.dev" target="_blank" rel="noopener">Visit Tracer</a>
+      <a class="cta-btn" href="https://gpxexporter.naiklabs.dev" target="_blank" rel="noopener">Visit Tracer</a>
     </div>
 
     <!-- PROJECT DETAIL: CROSSWORD GENERATOR -->
     <div id="page-crossword-generator" class="page">
       <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
-      <div class="detail-hero dark">
+      <div class="detail-hero">
         <span class="card-num">07</span>
-        <span class="card-title">Gridword</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M4 4 H46 V18 H60 V60 H18 V46 H4 Z M17.200 4 H18.800 V17.200 H17.200 Z M4 17.200 H18.800 V18.800 H4 Z M45.200 46.800 H46.800 V60 H45.200 Z M45.200 45.200 H60 V46.800 H45.200 Z M31.200 4 H32.800 V12 H31.200 Z M31.200 52 H32.800 V60 H31.200 Z M4 31.200 H14 V32.800 H4 Z M50 31.200 H60 V32.800 H50 Z M32 15.5 L46.29 23.75 V40.25 L32 48.5 L17.71 40.25 V23.75 Z"/><g transform="translate(15.87 15.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Gridword</span>
       </div>
       <div class="detail-status">
         <span class="status"><span class="status-dot shipped"></span>Shipped</span>
@@ -1011,20 +1078,19 @@
       <div style="margin-top:16px;border-radius:8px;overflow:hidden;border:1px solid var(--border);">
         <img src="crossword-demo.gif" alt="Gridword demo — enter a topic, generate a crossword, and solve it" style="width:100%;display:block;">
       </div>
-      <div class="detail-section-label screens-header" style="margin-top:32px"><span>Screens</span><span class="section-count">3 views</span></div>
+      <div class="detail-section-label screens-header" style="margin-top:32px"><span>Screens</span><span class="section-count">2 views</span></div>
       <div class="screens-grid">
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#0f1729"/><text x="100" y="24" text-anchor="middle" fill="#fff" font-size="8" font-family="Georgia" font-weight="400">Pick a topic</text><rect x="30" y="34" width="140" height="18" rx="4" fill="#1a2540" stroke="#2a3560" stroke-width="0.8"/><text x="42" y="46" fill="#5580cc" font-size="6" font-family="sans-serif">Premier League transfers</text><rect x="60" y="60" width="80" height="14" rx="7" fill="#4477ff"/><text x="100" y="70" text-anchor="middle" fill="#fff" font-size="6" font-family="sans-serif" font-weight="600">Generate →</text><text x="100" y="88" text-anchor="middle" fill="#4a5570" font-size="5" font-family="sans-serif">or try a demo puzzle:</text><rect x="30" y="96" width="44" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="52" y="104" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="sans-serif">Space</text><rect x="78" y="96" width="44" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="100" y="104" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="sans-serif">Cooking</text><rect x="126" y="96" width="44" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="148" y="104" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="sans-serif">History</text></svg></div><p class="screen-label">Topic input</p></div>
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#0f1729"/><g transform="translate(30,10)"><g fill="none" stroke="#2a3560" stroke-width="0.3"><rect x="0" y="0" width="14" height="14"/><rect x="14" y="0" width="14" height="14"/><rect x="28" y="0" width="14" height="14"/><rect x="42" y="0" width="14" height="14"/><rect x="56" y="0" width="14" height="14"/><rect x="70" y="0" width="14" height="14"/><rect x="14" y="14" width="14" height="14"/><rect x="14" y="28" width="14" height="14"/><rect x="14" y="42" width="14" height="14"/><rect x="14" y="56" width="14" height="14"/><rect x="28" y="28" width="14" height="14"/><rect x="42" y="28" width="14" height="14"/><rect x="56" y="28" width="14" height="14"/><rect x="56" y="42" width="14" height="14"/><rect x="56" y="56" width="14" height="14"/><rect x="42" y="56" width="14" height="14"/><rect x="28" y="56" width="14" height="14"/></g><g fill="#1a2540" stroke="#2a3560" stroke-width="0.3"><rect x="0" y="0" width="14" height="14"/><rect x="14" y="0" width="14" height="14"/><rect x="28" y="0" width="14" height="14"/><rect x="42" y="0" width="14" height="14"/><rect x="56" y="0" width="14" height="14"/><rect x="70" y="0" width="14" height="14"/><rect x="14" y="14" width="14" height="14"/><rect x="14" y="28" width="14" height="14"/><rect x="14" y="42" width="14" height="14"/><rect x="14" y="56" width="14" height="14"/><rect x="28" y="28" width="14" height="14"/><rect x="42" y="28" width="14" height="14"/><rect x="56" y="28" width="14" height="14"/><rect x="56" y="42" width="14" height="14"/><rect x="56" y="56" width="14" height="14"/><rect x="42" y="56" width="14" height="14"/><rect x="28" y="56" width="14" height="14"/></g><text x="5" y="11" fill="#4477ff" font-size="8" font-family="sans-serif" font-weight="600">T</text><text x="19" y="11" fill="#4477ff" font-size="8" font-family="sans-serif" font-weight="600">R</text><text x="33" y="11" fill="#4477ff" font-size="8" font-family="sans-serif" font-weight="600">A</text><text x="47" y="11" fill="#4477ff" font-size="8" font-family="sans-serif" font-weight="600">D</text><text x="61" y="11" fill="#4477ff" font-size="8" font-family="sans-serif" font-weight="600">E</text><text x="75" y="11" fill="#4477ff" font-size="8" font-family="sans-serif" font-weight="600">S</text><text x="19" y="25" fill="#7a8aa0" font-size="8" font-family="sans-serif">E</text><text x="19" y="39" fill="#7a8aa0" font-size="8" font-family="sans-serif">A</text><text x="19" y="53" fill="#7a8aa0" font-size="8" font-family="sans-serif">L</text><text x="2" y="3" fill="#e8713a" font-size="4" font-family="monospace">1</text><text x="16" y="17" fill="#e8713a" font-size="4" font-family="monospace">2</text></g><g transform="translate(130,10)"><text x="0" y="8" fill="#e8713a" font-size="5" font-family="monospace">ACROSS</text><text x="0" y="20" fill="#7a8aa0" font-size="5" font-family="sans-serif">1. Player moves</text><text x="4" y="28" fill="#4a5570" font-size="4.5" font-family="sans-serif">between clubs</text><text x="0" y="42" fill="#e8713a" font-size="5" font-family="monospace">DOWN</text><text x="0" y="54" fill="#7a8aa0" font-size="5" font-family="sans-serif">2. Madrid's</text><text x="4" y="62" fill="#4a5570" font-size="4.5" font-family="sans-serif">galactico club</text></g><rect x="16" y="118" width="50" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="41" y="126" text-anchor="middle" fill="#4477ff" font-size="5" font-family="monospace">03:42</text><rect x="76" y="118" width="50" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="101" y="126" text-anchor="middle" fill="#4a8c5c" font-size="5" font-family="monospace">120 pts</text><rect x="136" y="118" width="50" height="12" rx="3" fill="#4477ff" opacity="0.2" stroke="#4477ff" stroke-width="0.5"/><text x="161" y="126" text-anchor="middle" fill="#4477ff" font-size="5" font-family="sans-serif">Hint</text></svg></div><p class="screen-label">Puzzle grid</p></div>
-        <div><div class="screen-slot"><svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="140" fill="#0f1729"/><text x="100" y="22" text-anchor="middle" fill="#4a8c5c" font-size="9" font-family="Georgia" font-weight="400">Puzzle Complete!</text><text x="100" y="36" text-anchor="middle" fill="#7a8aa0" font-size="5.5" font-family="sans-serif">Premier League Transfers</text><rect x="30" y="44" width="140" height="0.5" fill="#2a3560"/><rect x="40" y="54" width="52" height="28" rx="4" fill="#1a2540"/><text x="66" y="66" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="monospace">TIME</text><text x="66" y="76" text-anchor="middle" fill="#fff" font-size="8" font-family="monospace">04:32</text><rect x="108" y="54" width="52" height="28" rx="4" fill="#1a2540"/><text x="134" y="66" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="monospace">SCORE</text><text x="134" y="76" text-anchor="middle" fill="#4a8c5c" font-size="8" font-family="monospace">280</text><rect x="40" y="90" width="120" height="14" rx="7" fill="#4477ff"/><text x="100" y="100" text-anchor="middle" fill="#fff" font-size="6" font-family="sans-serif" font-weight="600">Share Puzzle</text><rect x="40" y="110" width="56" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="68" y="119" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="sans-serif">Export PNG</text><rect x="104" y="110" width="56" height="12" rx="3" fill="#1a2540" stroke="#2a3560" stroke-width="0.5"/><text x="132" y="119" text-anchor="middle" fill="#7a8aa0" font-size="5" font-family="sans-serif">New Puzzle</text></svg></div><p class="screen-label">Completion</p></div>
+        <div><div class="screen-slot"><a href="screens/gridword-puzzle.webp" target="_blank" rel="noopener"><img src="screens/gridword-puzzle.webp" width="1375" height="963" loading="lazy" alt="A part-solved crossword about space"></a></div><p class="screen-label">The puzzle</p></div>
+        <div><div class="screen-slot"><a href="screens/gridword-night.webp" target="_blank" rel="noopener"><img src="screens/gridword-night.webp" width="1375" height="963" loading="lazy" alt="The same crossword in dark mode"></a></div><p class="screen-label">At night</p></div>
       </div>
       <div class="info-table">
         <div class="info-row"><span class="info-label">Status</span><span class="info-value">Shipped</span></div>
         <div class="info-row"><span class="info-label">Year</span><span class="info-value">2026</span></div>
         <div class="info-row"><span class="info-label">Live</span>
-          <span class="info-value"><a href="https://gridword.naiklabs.dev" target="_blank" rel="noopener">gridword.naiklabs.dev</a></span>
+          <span class="info-value"><a href="https://crosswords.naiklabs.dev" target="_blank" rel="noopener">crosswords.naiklabs.dev</a></span>
         </div>
         <div class="info-row"><span class="info-label">Source</span>
-          <span class="info-value"><a href="https://github.com/ADAS-Ash/Gridword" target="_blank" rel="noopener">github.com/ADAS-Ash/Gridword</a></span>
+          <span class="info-value"><a href="https://github.com/ADAS-Ash/crossword-generator" target="_blank" rel="noopener">github.com/ADAS-Ash/crossword-generator</a></span>
         </div>
       </div>
       <div class="tags" style="margin-top:20px">
@@ -1034,7 +1100,64 @@
         <span class="tag">Docker</span>
         <span class="tag">Cloudflare</span>
       </div>
-      <a class="cta-btn" href="https://gridword.naiklabs.dev" target="_blank" rel="noopener">Try Gridword &rarr;</a>
+      <a class="cta-btn" href="https://crosswords.naiklabs.dev" target="_blank" rel="noopener">Try Gridword &rarr;</a>
+    </div>
+
+    <!-- PROJECT DETAIL: OWNERY -->
+    <div id="page-ownery" class="page">
+      <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
+      <div class="detail-hero">
+        <span class="card-num">08</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 3 L59 26 V58 H5 V26 Z M32 20.5 L46.29 28.75 V45.25 L32 53.5 L17.71 45.25 V28.75 Z"/><g transform="translate(15.87 20.87) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Ownery</span>
+      </div>
+      <div class="detail-status">
+        <span class="status"><span class="status-dot coming-soon"></span>Coming soon</span>
+      </div>
+      <h2 class="detail-title">Ownery</h2>
+      <p class="detail-subtitle">Where’s the receipt? We’ve got it.</p>
+      <div class="detail-section-label">What it does</div>
+      <p class="detail-body">Ownery picks up receipts from your email and photos, and has Claude turn them into a list of what you own. It keeps replacement and second-hand values up to date, shows where each number came from, and warns you when something is worth more than your policy covers.</p>
+      <div class="detail-section-label">Why I built it</div>
+      <p class="detail-body">Nobody makes a list of what they own until the day they need one, and by then the receipts are gone.</p>
+      <div class="detail-section-label screens-header"><span>Screens</span><span class="section-count">2 views</span></div>
+      <div class="screens-grid">
+        <div><div class="screen-slot"><a href="screens/ownery-light.webp" target="_blank" rel="noopener"><img src="screens/ownery-light.webp" width="1375" height="963" loading="lazy" alt="The Ownery register with made-up example items"></a></div><p class="screen-label">The register</p></div>
+        <div><div class="screen-slot"><a href="screens/ownery-night.webp" target="_blank" rel="noopener"><img src="screens/ownery-night.webp" width="1375" height="963" loading="lazy" alt="The Ownery register in dark mode"></a></div><p class="screen-label">At night</p></div>
+      </div>
+      <div class="info-table">
+        <div class="info-row"><span class="info-label">Status</span><span class="info-value">Coming soon</span></div>
+        <div class="info-row"><span class="info-label">Year</span><span class="info-value">2026</span></div>
+        <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Private for now</span></div>
+      </div>
+      <div class="tags" style="margin-top:20px"><span class="tag">TypeScript</span><span class="tag">Cloudflare Workers</span><span class="tag">Claude</span></div>
+      <div class="cta-btn private">Coming soon</div>
+    </div>
+
+    <!-- PROJECT DETAIL: TRODDEN -->
+    <div id="page-trodden" class="page">
+      <a class="back-link" onclick="showPage('projects')">&larr;&nbsp; All Projects</a>
+      <div class="detail-hero">
+        <span class="card-num">09</span>
+        <svg class="card-icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="#a9d8f0" fill-rule="evenodd" d="M32 62 L14.500 42 A23.500 23.500 0 1 1 49.500 42 Z M32 10.0 L46.29 18.25 V34.75 L32 43.0 L17.71 34.75 V18.25 Z"/><g transform="translate(15.87 10.37) scale(0.504)"><g transform="matrix(2.425 1.4 0 2.8 7.75 18) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H10 V3 L7.6 3 V2.55 H2.4 V3.6 H10 V10 H0 V7 H2.4 V7.45 H7.6 V6.4 H0 Z"/></g><g transform="matrix(2.425 -1.4 0 2.8 32 32) translate(.33 .33) scale(.934)"><path fill="#a9d8f0" fill-rule="evenodd" d="M0 0 H2.6 V3.75 H7.4 V0 H10 V10 H7.4 V6.2 H2.6 V10 H0 Z"/></g><g transform="matrix(2.425 -1.4 2.425 1.4 7.75 18) translate(.33 .33) scale(.934)"><path class="lid" fill-rule="evenodd" d="M0 0 H10 V10 H7.5 V7.5 H2.5 V10 H0 Z M2.5 2.5 V4.9 H7.5 V2.5 Z"/></g></g></svg>
+            <span class="card-title">Trodden</span>
+      </div>
+      <div class="detail-status">
+        <span class="status"><span class="status-dot coming-soon"></span>Coming soon</span>
+      </div>
+      <h2 class="detail-title">Trodden</h2>
+      <p class="detail-subtitle">Word of mouth, on a map.</p>
+      <div class="detail-section-label">What it does</div>
+      <p class="detail-body">Trodden syncs everyone’s saved lists into one map you can search by trust: your pins, your friends’, or everyone’s. You keep saving in Google Maps as you do now, and when you try a friend’s place, you send them a postcard.</p>
+      <div class="detail-section-label">Why I built it</div>
+      <p class="detail-body">Your friends have years of great places pinned in Google Maps, and you can’t search any of them.</p>
+      <div class="info-table">
+        <div class="info-row"><span class="info-label">Status</span><span class="info-value">Coming soon</span></div>
+        <div class="info-row"><span class="info-label">Year</span><span class="info-value">2026</span></div>
+        <div class="info-row"><span class="info-label">Visibility</span><span class="info-value">Private for now</span></div>
+      </div>
+      <div class="tags" style="margin-top:20px"><span class="tag">TypeScript</span><span class="tag">Google Maps</span></div>
+      <div class="cta-btn private">Coming soon</div>
     </div>
 
     <!-- RESUME PAGE -->
@@ -1185,10 +1308,10 @@
       <div class="about-layout">
         <div>
           <h1 class="about-title">About</h1>
-          <p class="about-intro">NaikLabs is where the side projects go. Most of them start as a repeated task worth automating and end as something small that runs on its own. A mixture of complete, single user, or in-progress tasks.</p>
+          <p class="about-intro">NaikLabs is where the side projects go. Most start with "I am never doing that by hand again" and end as something small that runs on its own. Some are finished, some have exactly one user, and some are getting there.</p>
 
           <div class="detail-section-label" style="margin-top:48px">Approach</div>
-          <p class="about-body">Every project here is built quickly and deliberately kept small. They were designed to automate or fix items in daily life, so we can spend more time on things that matter.</p>
+          <p class="about-body">Build it quickly, keep it small, fix one thing properly. Then go and do something more fun with the time.</p>
         </div>
 
         <div>
@@ -1202,7 +1325,7 @@
   </main>
 
   <footer>
-    <span class="footer-name">Powered by <a href="https://naiklabs.dev" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">NaikLabs</a></span>
+    <span class="footer-name">A <a href="https://naiklabs.dev" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">NaikLabs</a> project, by Ash</span>
     <div class="footer-links">
       <a href="https://github.com/ADAS-Ash" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/ashnaik86" target="_blank" rel="noopener">LinkedIn</a>
@@ -1231,15 +1354,31 @@
     }
 
     function setTheme(theme) {
-      if (theme === 'sepia') {
-        document.documentElement.setAttribute('data-theme', 'sepia');
+      if (theme === 'night') {
+        document.documentElement.setAttribute('data-theme', 'night');
       } else {
         document.documentElement.removeAttribute('data-theme');
       }
       document.querySelectorAll('.theme-btn').forEach(function(b) {
         b.classList.toggle('active', b.textContent.trim().toLowerCase() === theme);
       });
+      try { localStorage.setItem('naiklabs-theme', theme); } catch (e) {}
     }
+
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('naiklabs-theme'); } catch (e) {}
+      if (saved === 'night' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) setTheme('night');
+    })();
+
+    // Cards and menu items are not real links, so make them work from the keyboard.
+    document.querySelectorAll('.project-card, .nav-link, .nav-logo, .back-link').forEach(function(el) {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
   </script>
   <script src="/naiklabs-egg.js" defer data-name="NaikLabs" data-story="Where the side projects live." data-surprise="confetti" data-tap=".hero-title"></script>
 </body>
