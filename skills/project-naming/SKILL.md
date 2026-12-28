@@ -13,7 +13,7 @@ The naming rules apply to **every** project. The NaikLabs signature applies only
 
 1. **Every project gets a coined name**, never a plain description. `Gridword`, not `crossword-generator`. The plain description goes in the GitHub repo description and the first line of the README.
 2. **PascalCase** for the name itself: `Trodden`, `Greengrocer`, `PufferProperties`.
-3. **Platform prefix** when the project is tied to an outside platform or organisation: prefix, hyphen, coined name. `HA-Harbour`, `Strava-Yorke`, `Parkrun-Pioneer`. Standalone projects get no prefix.
+3. **Platform prefix** when the project is tied to an outside platform or organisation: prefix, hyphen, coined name. `HA-Harbour`, `Parkrun-Pioneer`. Standalone projects get no prefix.
 4. **One name everywhere.** The same name is used for:
    - the GitHub repo under ADAS-Ash: `HA-Harbour`
    - the local project folder: `HA-Harbour`
@@ -28,7 +28,7 @@ The naming rules apply to **every** project. The NaikLabs signature applies only
 
 ## Prefixes
 
-Use a prefix when the project only makes sense inside that platform or organisation: a Home Assistant config, a tool built on Strava data. Don't use one when the platform is just a data source for a product that stands on its own. Trodden uses Google Maps data but is its own app, so it has no prefix.
+Use a prefix when the project only makes sense inside that platform or organisation: a Home Assistant config, a tool built on Strava data. Don't use one when the platform is just a data source for a product that stands on its own. Trodden uses Google Maps data but is its own app, so it has no prefix. Yorke started on Strava data and dropped its prefix on Ash's say-so in December 2026.
 
 Format: abbreviations of three letters or fewer are written in capitals (`HA`). Anything longer is the brand word, capitalised (`Strava`, `Parkrun`, `Garmin`).
 
@@ -56,7 +56,7 @@ Ash's interests, for when a themed name suits:
 - motorsport
 - vegetarian food
 
-Current names show the range: `Strava-Yorke` (Dwight Yorke, Villa's striker in the 1990s), `PufferProperties` (pufferfish), `Trodden` (running), `Gridword` (a crossword grid and a starting grid), `Greengrocer` (veg), `Spectre` (a ghost and the light spectrum), `Referee` (football), `Tracer` (physics), `Parkrun-Pioneer` (running).
+Current names show the range: `Yorke` (Dwight Yorke, Villa's striker in the 1990s), `PufferProperties` (pufferfish), `Trodden` (running), `Gridword` (a crossword grid and a starting grid), `Greengrocer` (veg), `Spectre` (a ghost and the light spectrum), `Referee` (football), `Tracer` (physics), `Parkrun-Pioneer` (running).
 
 If you go themed, pick the interest that best suits what the project does. A name can be a real word or two words joined, whichever suits the project.
 
