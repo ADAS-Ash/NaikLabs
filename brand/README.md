@@ -67,6 +67,7 @@ The same colours on every product. None gets its own accent.
 - **Colour means tap.** In the work area, claret is only for buttons, links and selected controls. On claret, sky is only for links, the main button, the current tab, focus rings and the mark. Headings, decorative icons and boxes stay neutral. Warnings, errors and chart data are exceptions. So is the claret backdrop.
 - Links inside text are always underlined. Claret is too close to the text colour to stand out alone.
 - Field and checkbox edges stand out at least 3:1 from what's behind them: `#8F7A82` by day, `#737C88` at night. Card edges can stay faint.
+- One exception: in a dense grid of writing boxes, like Sharpener's week, edges can stay faint until someone points at or types in a box. Every box still needs a visible label or row and column headings.
 - Websites go claret edge to edge. Apps people work in keep a claret bar and put the work on cloud, so long lists stay easy to read.
 - At night, pages go near-black. Main buttons stay claret and links turn sky.
 - Never set text in yellow, or in sky on cloud.

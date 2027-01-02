@@ -30,6 +30,7 @@ The illustrated guidelines and full icon files are in the NaikLabs repo, under `
 - The tagline and quiet text on claret are quiet pink `#E0BFCC`; in the night bar they are grey `#A9B1BB`.
 - Links inside text are always underlined. Claret is too close to the text colour to stand out alone.
 - Field and checkbox edges stand out at least 3:1 from what's behind them: `#8F7A82` by day, `#737C88` at night. Card edges can stay faint.
+- One exception: in a dense grid of writing boxes, like Sharpener's week, edges can stay faint until someone points at or types in a box. Every box still needs a visible label or row and column headings.
 - Yellow is only ever the lit lid or eye, on claret or night. Never text, buttons, focus rings or badges.
 - Never sky text on cloud.
 - Websites are claret edge to edge. Apps people work in have a claret bar with the work on cloud.
