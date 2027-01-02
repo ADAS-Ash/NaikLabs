@@ -29,6 +29,7 @@ The illustrated guidelines and full icon files are in the NaikLabs repo, under `
 - **Colour means tap.** In the work area, claret is only for buttons, links and selected controls. On claret, sky is only for links, the main button, the current tab, focus rings and the mark. Headings, decorative icons and boxes stay neutral. Warnings, errors and chart data are exceptions. So is the claret backdrop.
 - The tagline and quiet text on claret are quiet pink `#E0BFCC`; in the night bar they are grey `#A9B1BB`.
 - Links inside text are always underlined. Claret is too close to the text colour to stand out alone.
+- Field and checkbox edges stand out at least 3:1 from what's behind them: `#8F7A82` by day, `#737C88` at night. Card edges can stay faint.
 - Yellow is only ever the lit lid or eye, on claret or night. Never text, buttons, focus rings or badges.
 - Never sky text on cloud.
 - Websites are claret edge to edge. Apps people work in have a claret bar with the work on cloud.
@@ -67,6 +68,20 @@ For phone and web alike:
 7. **Plain names.** "Weights", not "WeightTraining".
 8. **Nothing by hover or colour alone.** Print the value.
 9. **Design every state:** loading, empty, error, out of date, full.
+10. **Errors help.** Never show one while someone is still typing. Put
+    it beside the field, say how to fix it, keep what they typed, and
+    clear it once it's right.
+11. **Tell everyone.** Screen readers hear saving, saved and failed
+    too (`role="status"`), without the focus moving.
+12. **No tour.** Open on the real thing. Give one hint, where and when
+    it's first needed.
+13. **Easy sign-in.** People can paste passwords and codes, and password
+    managers can fill them. Never ask for the same thing twice in a task.
+14. **No drag-only.** Anything you can drag also works with taps.
+15. **Earn the notification.** Ask only after someone does something
+    that needs one. Say what they'll get, and make it as easy to stop.
+16. **Say what AI did.** "AI read this total. Check it." beats an "AI"
+    badge. Let people correct it. (Our judgement: the evidence is thin.)
 
 **Phone:** design first, one column, clear of the notch and home bar.
 Put 3 to 5 main places in a bottom bar. Tables become lists.
@@ -118,6 +133,7 @@ Open the real thing with made-up data at 320, 390, 768 and 1280 px, by day and b
 - old accent colours are gone: search for hex codes, not just variable names
 - an axe scan finds nothing, and everything works from the keyboard
 - every sentence with a figure matches the data
+- field edges reach 3:1, and errors and saved messages are read out by a screen reader
 - keyboard focus is visible, and the tests, build and lint give the same results as before, or better
 - the icon loads when signed out
 

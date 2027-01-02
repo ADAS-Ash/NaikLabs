@@ -36,6 +36,7 @@
   --card: #ffffff;
   --soft: #dff1fa; /* selected rows, tinted panels */
   --line: #dfd3d8;
+  --field-line: #8f7a82; /* edges of fields: 3:1 or more, so people can find them */
   --text: #3a0a1b;
   --muted: #6d5059;
   --link: var(--nl-claret);
@@ -57,6 +58,7 @@
     --card: var(--nl-night-card);
     --soft: #25404f;
     --line: var(--nl-night-line);
+    --field-line: #737c88;
     --text: var(--nl-cloud);
     --muted: #a9b1bb;
     --link: var(--nl-sky);
@@ -76,6 +78,7 @@
   --card: var(--nl-night-card);
   --soft: #25404f;
   --line: var(--nl-night-line);
+  --field-line: #737c88;
   --text: var(--nl-cloud);
   --muted: #a9b1bb;
   --link: var(--nl-sky);
@@ -167,9 +170,10 @@ code, time, .mono { font-family: var(--nl-mono); font-weight: 400; }
 label { font-weight: 700; }
 input, select, textarea {
   width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; color: var(--text);
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--nl-radius);
+  background: var(--card); border: 1px solid var(--field-line); border-radius: var(--nl-radius);
 }
-input[type="checkbox"], input[type="radio"] { width: 20px; min-height: 20px; accent-color: var(--action); }
+/* Wrap these in a label at least 44 px tall: the whole label is the tap target. */
+input[type="checkbox"], input[type="radio"] { width: 24px; min-height: 24px; accent-color: var(--link); }
 
 .foot { margin-top: 64px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); }
 
