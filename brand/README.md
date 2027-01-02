@@ -53,15 +53,18 @@ The same colours on every product. None gets its own accent.
 
 | Name | Hex | Use |
 |---|---|---|
-| Claret | `#6B1232` | website pages, app bars, main buttons, text on light |
+| Claret | `#6B1232` | website pages, app bars, main buttons and links on light |
 | Claret card, line | `#7D1B40`, `#93385A` | cards and lines on claret |
 | Sky | `#A9D8F0` | icon shapes; links and main buttons on claret |
+| Quiet pink | `#E0BFCC`, `#A9B1BB` at night | taglines and quiet text on claret |
 | Lamp | `#FFC83D` | the lit lid or eye, on claret or night, and nothing else |
 | Cloud | `#F3FAFD` | app pages, text on claret |
 | Night, card, line | `#14161A`, `#1F2228`, `#323842` | dark mode |
 | Warning | `#8A4600`, `#F0A35E` at night | |
 | Error | `#B3261E`, `#FF9B94` at night | |
 
+- **Colour means tap.** In the work area, claret is only for buttons, links and selected controls. On claret, sky is only for links, the main button, the current tab, focus rings and the mark. Headings, decorative icons and boxes stay neutral. Warnings, errors and chart data are exceptions. So is the claret backdrop.
+- Links inside text are always underlined. Claret is too close to the text colour to stand out alone.
 - Websites go claret edge to edge. Apps people work in keep a claret bar and put the work on cloud, so long lists stay easy to read.
 - At night, pages go near-black. Main buttons stay claret and links turn sky.
 - Never set text in yellow, or in sky on cloud.

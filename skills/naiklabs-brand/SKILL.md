@@ -26,6 +26,9 @@ The illustrated guidelines and full icon files are in the NaikLabs repo, under `
 
 **Colour.** Claret `#6B1232`, sky `#A9D8F0`, cloud `#F3FAFD`, and lamp yellow `#FFC83D`. Night is `#14161A`, with `#1F2228` cards and `#323842` lines. Every product uses the same colours; none gets its own accent.
 
+- **Colour means tap.** In the work area, claret is only for buttons, links and selected controls. On claret, sky is only for links, the main button, the current tab, focus rings and the mark. Headings, decorative icons and boxes stay neutral. Warnings, errors and chart data are exceptions. So is the claret backdrop.
+- The tagline and quiet text on claret are quiet pink `#E0BFCC`; in the night bar they are grey `#A9B1BB`.
+- Links inside text are always underlined. Claret is too close to the text colour to stand out alone.
 - Yellow is only ever the lit lid or eye, on claret or night. Never text, buttons, focus rings or badges.
 - Never sky text on cloud.
 - Websites are claret edge to edge. Apps people work in have a claret bar with the work on cloud.
@@ -111,6 +114,7 @@ Open the real thing with made-up data at 320, 390, 768 and 1280 px, by day and b
 
 - nothing scrolls sideways or spills out of its box, and button labels stay on one line
 - every button is readable at night, including any with `white` written straight into the code
+- nothing is claret in the work area, or sky on claret, unless it can be tapped (or is the mark)
 - old accent colours are gone: search for hex codes, not just variable names
 - an axe scan finds nothing, and everything works from the keyboard
 - every sentence with a figure matches the data
